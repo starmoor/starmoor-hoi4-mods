@@ -43,7 +43,7 @@
 
 1. **同名覆盖装备文件，`_override` 覆盖界面文件**：
    - `common/units/equipment/*.txt` 必须与原版同名做整文件覆盖，**不要**加 `_override` 后缀；否则 HOI4 会将新文件与原版合并，导致 `module_count_limit` 重复报错并被原版上限覆盖。
-   - `interface/*.gui` 相反，必须使用 `_override` 后缀，以窗口级方式覆盖原版设计器界面。
+   - `interface/*.gui` 相反，必须使用 `_override` 后缀，以窗口级方式覆盖原版设计器界面，且只保留被修改的单个顶层 `containerWindowType`（不要复制原版其余未修改的顶层窗口）。
 2. **槽位命名与排序**：
    - 仅在各船体首级定义（如 `ship_hull_heavy`）中修改槽位，后续型号通过继承生效。
    - 下层槽位命名为 `fixed_ship_slot_x`（`x` 从 1 开始，超出界面显示数量的部分会自动隐藏；驱逐舰与潜艇原生下层槽位较少，`x` 上限需大于 7）。
@@ -109,7 +109,7 @@ HOI4 does not support partial merging for `common/units/equipment/*.txt`, so mai
 
 1. **Same-name override for equipment, `_override` suffix for GUI**:
    - `common/units/equipment/*.txt` must keep the exact vanilla filename for file-level replacement. Do **not** add `_override`, or HOI4 will merge both files and throw duplicate `module_count_limit` errors while reverting the limits.
-   - `interface/*.gui` must use the `_override` suffix for window-level GUI replacement.
+   - `interface/*.gui` must use the `_override` suffix for window-level GUI replacement, keeping only the modified top-level `containerWindowType` without copying unmodified sibling windows from vanilla.
 2. **Slot naming & inheritance**:
    - Edit only the base archetype of each hull (`ship_hull_*`); higher tiers inherit from it.
    - Bottom-row slots use `fixed_ship_slot_x` (starting at `1`; excess indices stay hidden; destroyers and submarines need `x > 7`).

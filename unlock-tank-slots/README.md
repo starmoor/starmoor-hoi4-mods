@@ -42,7 +42,7 @@
 
 1. **同名覆盖装备文件，`_override` 覆盖界面文件**：
    - `common/units/equipment/tank_chassis.txt` 必须与原版同名做整文件覆盖，**不要**加 `_override` 后缀；否则 HOI4 会将新文件与原版合并，导致 `module_count_limit` 重复报错并被原版上限覆盖。
-   - `interface/tank_designer_view_override.gui` 相反，必须使用 `_override` 后缀，以窗口级方式覆盖原版设计器界面。
+   - `interface/tank_designer_view_override.gui` 相反，必须使用 `_override` 后缀，以窗口级方式覆盖原版设计器界面，且只保留被修改的单个顶层 `containerWindowType`（不要复制原版其余未修改的顶层窗口）。
 2. **热重载与调试**：
    - 启动参数加上 `-debug`，修改后查看 HOI4 日志目录中的 `logs/error.log`，确保无新增报错。
    - 游戏中可通过控制台命令 [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) 在不重启的情况下重载装备定义。
@@ -100,7 +100,7 @@ Inspired by [@W123](https://steamcommunity.com/profiles/76561198981406887/mywork
 
 1. **Same-name override for equipment, `_override` suffix for GUI**:
    - `common/units/equipment/tank_chassis.txt` must keep the exact vanilla filename for file-level replacement. Do **not** add `_override`, or HOI4 will merge both files and throw duplicate `module_count_limit` errors while reverting the limits.
-   - `interface/tank_designer_view_override.gui` must use the `_override` suffix for window-level GUI replacement.
+   - `interface/tank_designer_view_override.gui` must use the `_override` suffix for window-level GUI replacement, keeping only the modified top-level `containerWindowType` without copying unmodified sibling windows from vanilla.
 2. **Reloading & debugging**:
    - Launch with `-debug` and inspect `logs/error.log` in your HOI4 user directory to verify zero new errors.
    - Use the [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) console command to reload equipment definitions without restarting.
