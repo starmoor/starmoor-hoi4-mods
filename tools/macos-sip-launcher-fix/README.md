@@ -18,11 +18,13 @@
 ### 前置条件
 
 - Apple Silicon Mac（M1/M2/M3/M4），且当前处于关闭 SIP 状态（可通过 `csrutil status` 确认）。
-- 已安装 Xcode Command Line Tools（提供 `clang` 编译器；若未安装，执行文末的 `xcode-select --install`）。
+- 如果选择下载 GitHub Release 预编译版：**无需任何额外依赖**；如果选择源码编译，需要 Xcode Command Line Tools（`xcode-select --install`）。
 
-### 第一步：编译并安装 `steam-clean-env`
+### 第一步：安装 `steam-clean-env`
 
-按文末 [安装命令](#安装命令--install) 执行安装脚本（支持克隆仓库后本地安装，或直接单文件下载编译）。默认会安装到 `~/.local/bin/steam-clean-env`，如需指定其他目录可通过 `INSTALL_DIR` 覆盖。
+按文末 [安装命令](#安装命令--install) 任选其一安装到 `~/.local/bin/steam-clean-env`：
+- **推荐（免编译）**：直接从 [GitHub Releases](../../releases) 下载预编译通用二进制（`steam-clean-env-macos-universal.tar.gz`）解压即可；若通过浏览器下载遇到 Gatekeeper 拦截，执行 `xattr -d com.apple.quarantine ~/.local/bin/steam-clean-env`。
+- **源码编译**：克隆仓库后执行 `install.sh`（支持 `INSTALL_DIR` 自定义目录）或直接单命令拉取源码编译。
 
 安装成功后，终端会输出类似下面的两行提示：
 
@@ -74,13 +76,15 @@ Paradox Launcher hanging in the background with no window when launching *Hearts
 ### Prerequisites
 
 - Apple Silicon Mac with SIP disabled (verify with `csrutil status`).
-- Xcode Command Line Tools installed (`clang` compiler; run `xcode-select --install` if missing).
+- Prebuilt GitHub Release binary: **no extra dependencies**; building from source requires Xcode Command Line Tools (`xcode-select --install`).
 
-### Step 1: Build and Install `steam-clean-env`
+### Step 1: Install `steam-clean-env`
 
-Run the [install command](#安装命令--install) below (either from a cloned repo or via direct download). By default it installs to `~/.local/bin/steam-clean-env`; override with `INSTALL_DIR` if needed.
+Choose any option in [Install](#安装命令--install) below to install to `~/.local/bin/steam-clean-env`:
+- **Recommended (prebuilt)**: Download `steam-clean-env-macos-universal.tar.gz` from [GitHub Releases](../../releases). If downloaded via a browser and blocked by Gatekeeper, run `xattr -d com.apple.quarantine ~/.local/bin/steam-clean-env`.
+- **Build from source**: Run `install.sh` from a local clone (override target directory with `INSTALL_DIR`) or compile directly from raw source.
 
-When finished, the script prints the exact line to copy:
+When finished, the command prints the exact line to copy:
 
 ```text
 Set this in Steam -> Game Properties -> General -> Launch Options:
@@ -115,16 +119,16 @@ Set this in Steam -> Game Properties -> General -> Launch Options:
 ## 安装命令 / Install
 
 ```bash
-# If clang is not installed yet:
-xcode-select --install
+# Option A (Recommended): Prebuilt universal binary from GitHub Releases (no clang needed)
+mkdir -p ~/.local/bin && \
+curl -fsSL https://github.com/starmoor/starmoor-hoi4-mods/releases/latest/download/steam-clean-env-macos-universal.tar.gz \
+  | tar -xz -C ~/.local/bin && \
+echo "Launch Option: $HOME/.local/bin/steam-clean-env %command%"
 
-# Option A: From a local clone of this repository
+# Option B: Build from a local clone (override path with INSTALL_DIR=/custom/path)
 bash tools/macos-sip-launcher-fix/install.sh
 
-# Option B: Custom install directory
-INSTALL_DIR=/usr/local/bin bash tools/macos-sip-launcher-fix/install.sh
-
-# Option C: Standalone one-liner without cloning the repo
+# Option C: Build directly from source without cloning (requires clang / xcode-select --install)
 mkdir -p ~/.local/bin && \
 curl -fsSL https://raw.githubusercontent.com/starmoor/starmoor-hoi4-mods/main/tools/macos-sip-launcher-fix/steam-clean-env.c \
   -o /tmp/steam-clean-env.c && \
