@@ -2,31 +2,27 @@
 
 [English](#english) · [下载预编译版 (v1.0.0)](https://github.com/starmoor/starmoor-hoi4-mods/releases/tag/macos-sip-launcher-fix-v1.0.0) · [返回合集主页](../../README.md)
 
-在 Apple Silicon Mac 上关闭 SIP 后，从 Steam 启动《钢铁雄心 IV》或其他 Paradox 游戏时，Paradox 启动器卡在后台没有窗口？本工具提供一个极简的通用二进制包装器，无需重新开启 SIP、无需安装任何编译环境，直接下载 Release 即可解决，且不受 Steam、游戏或启动器后续更新影响。
-
-默认安装到 Paradox 启动器所在目录 `~/Library/Application Support/Paradox Interactive/steam-clean-env`，便于统一管理，卸载或清理启动器时不会遗留孤儿文件。
+在 Apple Silicon Mac 上关闭 SIP 后，从 Steam 启动《钢铁雄心 IV》或其他 Paradox 游戏时，Paradox 启动器卡在后台没有窗口？本工具是一个 **50 KB 绿色单文件**（无安装、无卸载脚本、无后台残留），直接放进游戏目录、配一行 Steam 启动选项即可解决，且不受 Steam、游戏或启动器后续更新影响。
 
 ## 使用方法
 
-### 1. 下载并安装 `steam-clean-env`
+### 1. 下载并放到任意固定目录
 
-- **终端一键安装（推荐）**：直接运行文末 [下载并安装](#下载并安装--download--install) 中的命令，会自动从 GitHub Release 下载 `arm64 + x86_64` 通用二进制并解压到 `~/Library/Application Support/Paradox Interactive/steam-clean-env`，同时打印出需要粘贴到 Steam 的完整启动选项。
-- **浏览器手动下载**：点击下载 [steam-clean-env-macos-universal.tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz)，解压后将 `steam-clean-env` 移到 `~/Library/Application Support/Paradox Interactive/`（或任意固定目录）。若浏览器下载触发 macOS 隔离拦截，按文末命令执行 `xattr -d com.apple.quarantine` 解除即可。
+1. 下载 [steam-clean-env-macos-universal.tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz) 并解压出 `steam-clean-env`（双击压缩包即可解压，无需编译环境）。
+2. 将 `steam-clean-env` 放到**任意你方便管理的固定目录**即可（不强制要求特定位置）。推荐直接放进游戏目录（Steam 右键游戏 → **管理** → **浏览本地文件**），卸载游戏时更容易一并清理。
+   > 若通过浏览器下载且首次启动被 macOS 安全提示拦截，按文末命令执行一次 `xattr -d com.apple.quarantine` 即可（也可直接在终端用文末 `curl | tar` 命令下载，不会触发隔离）。
 
 ### 2. 配置 Steam 启动选项
 
-1. 打开 **Steam**，进入 **库 (Library)**。
-2. 右键点击 **Hearts of Iron IV**（或任意其他 Paradox 游戏）→ **属性 (Properties)** → **通用 (General)**。
-3. 在底部的 **启动选项 (Launch Options)** 输入框中填入（直接粘贴第一步终端输出的那一行）：
+1. 在访达中右键你存放的 `steam-clean-env`，**按住 `Option (⌥)` 键**，点击 **将“steam-clean-env”拷贝为路径名称**。
+2. 回到 Steam，右键游戏 → **属性 (Properties)** → **通用 (General)** → **启动选项 (Launch Options)**，用双引号包裹刚才复制的路径，后面空一格加上 `%command%`（以下以默认 HOI4 游戏目录为例，按你实际存放路径替换即可）：
    ```text
-   "/Users/<你的用户名>/Library/Application Support/Paradox Interactive/steam-clean-env" %command%
+   "/Users/<你的用户名>/Library/Application Support/Steam/steamapps/common/Hearts of Iron IV/steam-clean-env" %command%
    ```
-   > 必须填写 `/Users/...` 绝对路径并用双引号包裹（路径含空格，且 Steam 启动选项不会展开 `~/`）。
-4. 关闭属性窗口，若此前有卡死在后台的旧进程，先结束 `Paradox Launcher`（或执行 `pkill -f "Paradox Launcher"`），再从 Steam 点击 **开始游戏** 即可正常弹出启动器。
+   > Steam 不支持相对路径，也不会展开 `~/`，请务必使用带双引号的完整路径。
+3. 关闭属性窗口，若此前有卡死在后台的旧进程先结束 `Paradox Launcher`，再点击 **开始游戏** 即可正常弹出启动器。
 
-> 如有多个 Paradox 游戏（Stellaris、EU4、CK3、Vic3 等），每个游戏填入同一行启动选项即可，无需重复下载。
-
-如需从源码自行编译、自检或卸载，见文末 [从源码自行编译](#从源码自行编译--build-from-source) 与 [自检与卸载](#自检与卸载--verify--uninstall)。
+> **不需要时如何清理？** 清空 Steam 启动选项，直接删掉你存放的 `steam-clean-env` 文件即可，不会在系统其他位置留残留。
 
 ## 为什么会这样
 
@@ -42,39 +38,35 @@
 - **会影响创意工坊、云存档或成就吗？**  
   不会。清除 `DYLD_INSERT_LIBRARIES` 仅禁用该游戏的 Steam 游戏内覆盖层（Shift+Tab），Steam API、创意工坊 Mod、成就与云存档均正常工作。
 - **游戏、Steam 或启动器更新后需要重新配置吗？**  
-  不需要。Steam 启动选项与本地 `steam-clean-env` 文件均不会被更新覆盖。
-- **如何彻底卸载？**  
-  **先在 Steam 中清空该游戏的启动选项**（否则删除二进制后启动游戏会报错），再运行文末 [自检与卸载](#自检与卸载--verify--uninstall) 中的 `uninstall.sh` 或删除命令即可。
+  不需要。Steam 启动选项与游戏目录里的 `steam-clean-env` 均不会被更新覆盖。
+- **其他 Paradox 游戏能用吗？**  
+  可以（Stellaris、EU4、CK3、Vic3 等均可），直接把 `steam-clean-env` 放进对应游戏目录或直接指向同一份文件的路径即可。
 
 ---
 
 # English
 
-Paradox Launcher hanging in the background with no window when launching *Hearts of Iron IV* (or other Paradox games) from Steam on Apple Silicon macOS with SIP disabled? This tiny universal binary wrapper fixes it without re-enabling SIP or installing any compiler—just download the prebuilt Release and set one Steam Launch Option. It survives Steam, game, and launcher updates.
-
-By default it installs alongside Paradox Launcher under `~/Library/Application Support/Paradox Interactive/steam-clean-env`, keeping everything in one place so it never becomes a forgotten leftover file.
+Paradox Launcher hanging in the background with no window when launching *Hearts of Iron IV* (or other Paradox games) from Steam on Apple Silicon macOS with SIP disabled? This is a **50 KB portable single binary**—no installer, no uninstaller, no hidden files. Drop it into the game folder, set one Steam Launch Option, and it survives Steam, game, and launcher updates.
 
 ## Usage
 
-### 1. Download & Install `steam-clean-env`
+### 1. Download & Place in Any Permanent Folder
 
-- **Terminal one-liner (Recommended)**: Run the command in [Download & Install](#下载并安装--download--install) below. It downloads the `arm64 + x86_64` universal binary from GitHub Releases into `~/Library/Application Support/Paradox Interactive/steam-clean-env` and prints the exact Launch Option line to copy.
-- **Manual browser download**: Download [steam-clean-env-macos-universal.tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz), extract `steam-clean-env`, and move it into `~/Library/Application Support/Paradox Interactive/` (or any permanent folder). If Gatekeeper blocks a browser-downloaded binary, run `xattr -d com.apple.quarantine` as shown below.
+1. Download [steam-clean-env-macos-universal.tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz) and extract `steam-clean-env` (double-click in Finder; no compiler needed).
+2. Place `steam-clean-env` in **any permanent folder you prefer** (the exact directory does not matter). Placing it inside the game folder (Steam → right-click game → **Manage** → **Browse local files**) is recommended simply because it is easy to find and remove alongside the game.
+   > If downloaded via a browser and blocked by macOS Gatekeeper on first run, clear the quarantine flag once using the `xattr` command below (or download with the `curl | tar` one-liner below to avoid quarantine).
 
 ### 2. Configure Steam Launch Options
 
-1. Open **Steam** and go to your **Library**.
-2. Right-click **Hearts of Iron IV** (or any other Paradox game) → **Properties** → **General**.
-3. Paste the following into **Launch Options** (or copy the exact line printed in Step 1):
+1. In Finder, right-click `steam-clean-env` wherever you placed it, hold **`Option (⌥)`**, and click **Copy "steam-clean-env" as Pathname**.
+2. In Steam, right-click the game → **Properties** → **General** → **Launch Options**, wrap the copied path in double quotes, and append `%command%` (example below uses the default HOI4 folder; replace with your actual path):
    ```text
-   "/Users/<your-username>/Library/Application Support/Paradox Interactive/steam-clean-env" %command%
+   "/Users/<your-username>/Library/Application Support/Steam/steamapps/common/Hearts of Iron IV/steam-clean-env" %command%
    ```
-   > Keep the double quotes and full `/Users/...` path (the path contains spaces, and Steam does not expand `~/`).
-4. Close Properties. If an older hung `Paradox Launcher` process is still running, quit it first (`pkill -f "Paradox Launcher"`), then click **Play** in Steam.
+   > Steam does not resolve relative paths or `~/`—always use the quoted full path.
+3. Close Properties. If an older hung `Paradox Launcher` process is still running, quit it first, then click **Play**.
 
-> For other Paradox games (Stellaris, EU4, CK3, Vic3, etc.), reuse the exact same Launch Option line—no need to download again.
-
-See [Build from Source](#从源码自行编译--build-from-source) and [Verify & Uninstall](#自检与卸载--verify--uninstall) below if you prefer building locally, self-testing, or uninstalling.
+> **To remove later:** Clear the Steam Launch Options and delete `steam-clean-env` from wherever you placed it.
 
 ## Root Cause
 
@@ -88,46 +80,32 @@ See [Build from Source](#从源码自行编译--build-from-source) and [Verify &
 ## FAQ
 
 - **Does this break Workshop mods, cloud saves, or achievements?**  
-  No. Unsetting `DYLD_INSERT_LIBRARIES` only disables the Steam In-Game Overlay (Shift+Tab). Steam API, Workshop mods, achievements, and cloud saves continue to work normally.
+  No. Unsetting `DYLD_INSERT_LIBRARIES` only disables the Steam In-Game Overlay (Shift+Tab). Steam API, Workshop mods, achievements, and cloud saves work normally.
 - **Will Steam, game, or launcher updates break this fix?**  
-  No. Both Steam Launch Options and the local `steam-clean-env` binary persist across updates.
-- **How do I uninstall cleanly?**  
-  **Clear the Steam Launch Options first** (otherwise Steam will fail to find the deleted binary), then run `uninstall.sh` or the removal command in [Verify & Uninstall](#自检与卸载--verify--uninstall) below.
+  No. Both Steam Launch Options and `steam-clean-env` persist across updates.
+- **Does it work for other Paradox games?**  
+  Yes (Stellaris, EU4, CK3, Vic3, etc.)—either drop `steam-clean-env` into that game's folder or point its Launch Options to the same binary.
 
 ---
 
-## 下载并安装 / Download & Install
+## 终端快捷命令 / Terminal Shortcuts
 
 ```bash
-# Download prebuilt universal binary (no Xcode / clang required)
-TARGET_DIR="$HOME/Library/Application Support/Paradox Interactive"
-mkdir -p "$TARGET_DIR" && \
+# Optional: download directly into the HOI4 folder via curl (avoids browser Gatekeeper quarantine)
+GAME_DIR="$HOME/Library/Application Support/Steam/steamapps/common/Hearts of Iron IV"
 curl -fsSL https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz \
-  | tar -xz -C "$TARGET_DIR" && \
-echo "Launch Option: \"$TARGET_DIR/steam-clean-env\" %command%"
+  | tar -xz -C "$GAME_DIR" && \
+echo "Launch Option: \"$GAME_DIR/steam-clean-env\" %command%"
 
-# Only needed if downloaded via a web browser and blocked by macOS Gatekeeper:
-xattr -d com.apple.quarantine "$HOME/Library/Application Support/Paradox Interactive/steam-clean-env"
+# Only needed if downloaded via browser and blocked by macOS Gatekeeper:
+xattr -d com.apple.quarantine "$HOME/Library/Application Support/Steam/steamapps/common/Hearts of Iron IV/steam-clean-env"
 ```
 
 ## 从源码自行编译 / Build from Source
 
 ```bash
-# Builds locally with clang if available, or falls back to downloading the prebuilt Release.
-# Override target directory with INSTALL_DIR="/custom/path".
-bash tools/macos-sip-launcher-fix/install.sh
-```
-
-## 自检与卸载 / Verify & Uninstall
-
-```bash
-# Self-test: verify steam-clean-env strips Steam's DYLD_INSERT_LIBRARIES before running /bin/sh
-DYLD_INSERT_LIBRARIES="$HOME/Library/Application Support/Steam/Steam.AppBundle/Steam/Contents/MacOS/steamloader.dylib" \
-"$HOME/Library/Application Support/Paradox Interactive/steam-clean-env" /bin/sh -c 'echo "OK: DYLD=$DYLD_INSERT_LIBRARIES"'
-
-# Uninstall (from a local clone; also checks if Steam Launch Options still reference steam-clean-env)
-bash tools/macos-sip-launcher-fix/uninstall.sh
-
-# Or uninstall manually (remember to clear Steam Launch Options first)
-rm -f "$HOME/Library/Application Support/Paradox Interactive/steam-clean-env"
+# Requires Xcode Command Line Tools (xcode-select --install)
+clang -O2 -Wall -Wextra -arch arm64 -arch x86_64 \
+  tools/macos-sip-launcher-fix/steam-clean-env.c \
+  -o steam-clean-env
 ```
