@@ -2,7 +2,7 @@
 
 [English](#english)
 
-《钢铁雄心 IV》独立 Mod 合集。仓库内每个子目录对应一个独立 Mod，可按需单独启用或自由组合，同时提供 Steam 创意工坊订阅与 GitHub Release 手动安装包。
+《钢铁雄心 IV》独立 Mod 与实用工具合集。仓库内每个 Mod 子目录可按需单独启用或自由组合，同时提供 Steam 创意工坊订阅与 GitHub Release 手动安装包；`tools/` 目录收录配套辅助工具。
 
 ## Mod 列表
 
@@ -13,6 +13,12 @@
 | **Unlock tank slots** | [`unlock-tank-slots/`](unlock-tank-slots/) | 坦克设计器新增 8 个槽位、保持单主炮设计，部件数量上限 ×10；取消陆地巡洋舰 5 工厂限制并新增万能槽位 | `1.20.*` | [Workshop #3573741950](https://steamcommunity.com/sharedfiles/filedetails/?id=3573741950) |
 
 各 Mod 的详细说明、本地化支持与冲突排查指南见对应子目录的 `README.md`。
+
+## 实用工具
+
+| 工具 | 目录 | 简介 | 适用平台 |
+| --- | --- | --- | --- |
+| **macOS SIP 启动器修复** | [`tools/macos-sip-launcher-fix/`](tools/macos-sip-launcher-fix/) | 解决关闭 SIP 后 Steam 注入 `steamloader.dylib` 导致 Paradox 启动器卡死无窗口的问题 | macOS (Apple Silicon) |
 
 ## 安装方式
 
@@ -35,7 +41,7 @@
 
 # English
 
-A collection of standalone *Hearts of Iron IV* mods. Each subdirectory is an independent mod that can be enabled individually or combined freely, distributed via both Steam Workshop and GitHub Releases.
+A collection of standalone *Hearts of Iron IV* mods and utility tools. Each mod subdirectory can be enabled individually or combined freely (distributed via Steam Workshop and GitHub Releases), and `tools/` provides companion utilities.
 
 ## Mods
 
@@ -46,6 +52,12 @@ A collection of standalone *Hearts of Iron IV* mods. Each subdirectory is an ind
 | **Unlock tank slots** | [`unlock-tank-slots/`](unlock-tank-slots/) | Adds 8 extra tank designer slots while keeping a single main gun, 10× module count limits; removes Land Cruiser 5-factory limit and adds universal slots | `1.20.*` | [Workshop #3573741950](https://steamcommunity.com/sharedfiles/filedetails/?id=3573741950) |
 
 See each mod's subdirectory `README.md` for full details, localisation coverage, and conflict notes.
+
+## Tools
+
+| Tool | Directory | Summary | Platform |
+| --- | --- | --- | --- |
+| **macOS SIP Launcher Fix** | [`tools/macos-sip-launcher-fix/`](tools/macos-sip-launcher-fix/) | Fixes Paradox Launcher hanging with no window when SIP is disabled on Apple Silicon due to Steam's `steamloader.dylib` injection | macOS (Apple Silicon) |
 
 ## Installation
 
