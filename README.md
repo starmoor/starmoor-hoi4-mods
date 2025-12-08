@@ -33,7 +33,7 @@
 ## 常见问题
 
 - **与其他大型 Mod 冲突怎么办？**  
-  先尝试在启动器播放集中将本 Mod 放到更靠后的加载顺序；若仍冲突，可参考对应子目录 `README.md` 中的开发说明自行合并。
+  先尝试在启动器播放集中将本 Mod 放到更靠后的加载顺序；若仍冲突，可直接把对应 Mod 目录下的 `AI_ADAPT_GUIDE.md` 交给 AI 编程工具生成独立兼容补丁，或参考子目录 `README.md` 手动合并。
 - **为什么源码里的 `descriptor.mod` 带 `[DEV]`？**  
   用于本地开发时与 Steam 创意工坊订阅版区分，避免被启动器去重。Steam 创意工坊与 GitHub Release 发布包都会自动移除 `[DEV]`。
 
@@ -72,7 +72,7 @@ Subscribe via the Workshop links in the table above for automatic updates.
 ## FAQ
 
 - **How do I handle conflicts with overhaul mods?**  
-  Try placing the mod lower in your launcher load order first. If conflicts persist, check the mod's subdirectory `README.md` for manual merge notes.
+  Try placing the mod lower in your launcher load order first. If conflicts persist, pass the `AI_ADAPT_GUIDE.md` inside that mod's folder to an AI coding agent to generate a standalone local patch, or check the subdirectory `README.md` for manual merge notes.
 - **Why does `descriptor.mod` in source contain `[DEV]`?**  
   To avoid name collisions with Steam Workshop subscriptions during local development. Both Steam Workshop uploads and GitHub Release zips strip `[DEV]` automatically.
 

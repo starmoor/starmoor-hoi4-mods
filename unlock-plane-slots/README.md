@@ -37,7 +37,7 @@
 
 ### 可以为其他大型 Mod 做适配吗？
 
-由于 HOI4 的 `common/units/equipment/*.txt` 不支持局部合并，每个适配补丁都必须跟随目标 Mod 的每次更新同步维护，工作量过大，因此不计划维护各大型 Mod 的官方适配补丁。欢迎参考下方指南自行合并。
+由于 HOI4 的 `common/units/equipment/*.txt` 不支持局部合并，每个适配补丁都必须跟随目标 Mod 的每次更新同步维护，工作量过大，因此不计划维护各大型 Mod 的官方适配补丁。如果你想用 AI 工具（如 Claude Code、Cursor、Codex）自行生成本地兼容补丁，可直接把本目录中的 [AI_ADAPT_GUIDE.md](AI_ADAPT_GUIDE.md) 交给 AI 执行，或参考下方指南手动合并。
 
 ## 自行适配与开发指南
 
@@ -104,7 +104,7 @@ Yes. Both `strat_weapon` and `tac_weapon` are included in all newly added univer
 
 ### Will you make compatibility patches for overhaul mods?
 
-HOI4 does not support partial merging for `common/units/equipment/*.txt`, so maintaining separate compatibility patches across every target mod update is not sustainable. You are welcome to merge them yourself using the guide below.
+HOI4 does not support partial merging for `common/units/equipment/*.txt`, so maintaining separate compatibility patches across every target mod update is not sustainable. If you use an AI coding agent (Claude Code, Cursor, Codex, etc.), point it at [AI_ADAPT_GUIDE.md](AI_ADAPT_GUIDE.md) in this folder to generate a local patch automatically, or merge manually using the guide below.
 
 ## Manual Adaptation & Development Guide
 
