@@ -1,0 +1,8 @@
+# 只跟踪自定义 mod 目录
+/*
+!/.gitignore
+!/myCustomPlane/
+!/myCustomShip/
+!/myCustomTank/ß
+!/.claude/
+.DS_Store
