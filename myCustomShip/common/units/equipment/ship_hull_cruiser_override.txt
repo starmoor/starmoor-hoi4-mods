@@ -94,7 +94,6 @@ equipments = {
 			fixed_ship_slot_5 = fixed_ship_slot_1
 			fixed_ship_slot_6 = fixed_ship_slot_1
 			fixed_ship_slot_7 = fixed_ship_slot_1
-
 			mid_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -137,6 +136,7 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+
 		}
 		
 		module_count_limit = {
@@ -189,7 +189,7 @@ equipments = {
 		
 		build_cost_ic = 1800
 		resources = {
-			steel = 1
+			steel = 2
 		}
 		
 		manpower = 600
@@ -237,7 +237,7 @@ equipments = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_armor_slot = inherit
-			
+
 			# 以下fixed_ship_slot为新增
 			fixed_ship_slot_1 =  inherit
 			fixed_ship_slot_2 = fixed_ship_slot_1
@@ -246,7 +246,6 @@ equipments = {
 			fixed_ship_slot_5 = fixed_ship_slot_1
 			fixed_ship_slot_6 = fixed_ship_slot_1
 			fixed_ship_slot_7 = fixed_ship_slot_1
-
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -287,7 +286,7 @@ equipments = {
 					ship_medium_battery
 				}
 			}
-			
+
 			# 以下为新增
 			mid_4_custom_slot = fixed_ship_slot_1
 			mid_5_custom_slot = mid_4_custom_slot
@@ -300,6 +299,7 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+
 		}
 
 		default_modules = {
@@ -319,12 +319,13 @@ equipments = {
 		build_cost_ic = 2000
 		reliability = 0.90
 		max_strength = 120
-		naval_range = 4000
+		naval_range = 3500
 		sub_detection = 2
 		naval_dominance_factor = 130
-		manpower = 1200
+		manpower = 1000
 		resources = {
-			steel = 2
+			steel = 3
+			#chromium = 1
 		}
 		module_slots = {
 			fixed_ship_battery_slot = inherit
@@ -334,7 +335,7 @@ equipments = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_armor_slot = inherit
-						
+
 			# 以下fixed_ship_slot为新增
 			fixed_ship_slot_1 =  inherit
 			fixed_ship_slot_2 = fixed_ship_slot_1
@@ -343,7 +344,6 @@ equipments = {
 			fixed_ship_slot_5 = fixed_ship_slot_1
 			fixed_ship_slot_6 = fixed_ship_slot_1
 			fixed_ship_slot_7 = fixed_ship_slot_1
-
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -383,6 +383,20 @@ equipments = {
 					ship_medium_battery
 				}
 			}
+
+			# 以下为新增
+			mid_4_custom_slot = fixed_ship_slot_1
+			mid_5_custom_slot = mid_4_custom_slot
+			mid_6_custom_slot = mid_4_custom_slot
+			mid_7_custom_slot = mid_4_custom_slot
+			mid_8_custom_slot = mid_4_custom_slot
+			mid_9_custom_slot = mid_4_custom_slot
+			mid_10_custom_slot = mid_4_custom_slot
+			mid_11_custom_slot = mid_4_custom_slot
+			mid_12_custom_slot = mid_4_custom_slot
+			mid_13_custom_slot = mid_4_custom_slot
+			mid_14_custom_slot = mid_4_custom_slot
+
 			rear_2_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -396,19 +410,6 @@ equipments = {
 					ship_medium_battery
 				}
 			}
-			
-			# 以下为新增
-			mid_4_custom_slot = fixed_ship_slot_1
-			mid_5_custom_slot = mid_4_custom_slot
-			mid_6_custom_slot = mid_4_custom_slot
-			mid_7_custom_slot = mid_4_custom_slot
-			mid_8_custom_slot = mid_4_custom_slot
-			mid_9_custom_slot = mid_4_custom_slot
-			mid_10_custom_slot = mid_4_custom_slot
-			mid_11_custom_slot = mid_4_custom_slot
-			mid_12_custom_slot = mid_4_custom_slot
-			mid_13_custom_slot = mid_4_custom_slot
-			mid_14_custom_slot = mid_4_custom_slot
 		}
 
 		default_modules = {
@@ -427,14 +428,15 @@ equipments = {
 		parent = ship_hull_cruiser_3
 		naval_speed = 33
 		reliability = 0.95
-		manpower = 1400
+		manpower = 1200
 		build_cost_ic = 2100
-		naval_range = 4500
+		naval_range = 4000
 		max_strength = 130
 		sub_detection = 2.5
 		naval_dominance_factor = 150
 		resources = {
 			steel = 3
+			chromium = 1
 		}
 		module_slots = {
 			fixed_ship_battery_slot = inherit
@@ -444,7 +446,7 @@ equipments = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_armor_slot = inherit
-						
+
 			# 以下fixed_ship_slot为新增
 			fixed_ship_slot_1 =  inherit
 			fixed_ship_slot_2 = fixed_ship_slot_1
@@ -453,7 +455,6 @@ equipments = {
 			fixed_ship_slot_5 = fixed_ship_slot_1
 			fixed_ship_slot_6 = fixed_ship_slot_1
 			fixed_ship_slot_7 = fixed_ship_slot_1
-
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -493,8 +494,7 @@ equipments = {
 					ship_medium_battery
 				}
 			}
-			rear_2_custom_slot = rear_1_custom_slot
-			
+
 			# 以下为新增
 			mid_4_custom_slot = fixed_ship_slot_1
 			mid_5_custom_slot = mid_4_custom_slot
@@ -507,6 +507,8 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+
+			rear_2_custom_slot = rear_1_custom_slot
 		}
 
 		default_modules = {
@@ -740,7 +742,7 @@ equipments = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_armor_slot = inherit
-						
+
 			# 以下fixed_ship_slot为新增
 			fixed_ship_slot_1 =  inherit
 			fixed_ship_slot_2 = fixed_ship_slot_1
@@ -749,7 +751,6 @@ equipments = {
 			fixed_ship_slot_5 = fixed_ship_slot_1
 			fixed_ship_slot_6 = fixed_ship_slot_1
 			fixed_ship_slot_7 = fixed_ship_slot_1
-
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -786,6 +787,20 @@ equipments = {
 					ship_light_medium_battery
 				}
 			}
+
+			# 以下为新增
+			mid_4_custom_slot = fixed_ship_slot_1
+			mid_5_custom_slot = mid_4_custom_slot
+			mid_6_custom_slot = mid_4_custom_slot
+			mid_7_custom_slot = mid_4_custom_slot
+			mid_8_custom_slot = mid_4_custom_slot
+			mid_9_custom_slot = mid_4_custom_slot
+			mid_10_custom_slot = mid_4_custom_slot
+			mid_11_custom_slot = mid_4_custom_slot
+			mid_12_custom_slot = mid_4_custom_slot
+			mid_13_custom_slot = mid_4_custom_slot
+			mid_14_custom_slot = mid_4_custom_slot
+
 			rear_2_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -799,19 +814,6 @@ equipments = {
 					ship_light_medium_battery
 				}
 			}
-			
-			# 以下为新增
-			mid_4_custom_slot = fixed_ship_slot_1
-			mid_5_custom_slot = mid_4_custom_slot
-			mid_6_custom_slot = mid_4_custom_slot
-			mid_7_custom_slot = mid_4_custom_slot
-			mid_8_custom_slot = mid_4_custom_slot
-			mid_9_custom_slot = mid_4_custom_slot
-			mid_10_custom_slot = mid_4_custom_slot
-			mid_11_custom_slot = mid_4_custom_slot
-			mid_12_custom_slot = mid_4_custom_slot
-			mid_13_custom_slot = mid_4_custom_slot
-			mid_14_custom_slot = mid_4_custom_slot
 		}
 		default_modules = {
 			fixed_ship_battery_slot = ship_medium_battery_1
@@ -1057,7 +1059,7 @@ equipments = {
 					cruiser_ship_engine
 				}
 			}
-						
+
 			# 以下fixed_ship_slot为新增
 			fixed_ship_slot_1 =  inherit
 			fixed_ship_slot_2 = fixed_ship_slot_1
@@ -1066,7 +1068,6 @@ equipments = {
 			fixed_ship_slot_5 = fixed_ship_slot_1
 			fixed_ship_slot_6 = fixed_ship_slot_1
 			fixed_ship_slot_7 = fixed_ship_slot_1
-
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {	
@@ -1091,13 +1092,7 @@ equipments = {
 					ship_torpedo
 				}
 			}
-			rear_2_custom_slot = {
-				required = no
-				allowed_module_categories = {	
-					ship_anti_air
-				}
-			}
-			
+
 			# 以下为新增
 			mid_4_custom_slot = fixed_ship_slot_1
 			mid_5_custom_slot = mid_4_custom_slot
@@ -1110,6 +1105,13 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+
+			rear_2_custom_slot = {
+				required = no
+				allowed_module_categories = {	
+					ship_anti_air
+				}
+			}
 		}
 		default_modules = {
 			fixed_ship_battery_slot = ship_light_medium_battery_1
@@ -1171,7 +1173,7 @@ equipments = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_armor_slot = inherit
-						
+
 			# 以下fixed_ship_slot为新增
 			fixed_ship_slot_1 =  inherit
 			fixed_ship_slot_2 = fixed_ship_slot_1
@@ -1180,7 +1182,6 @@ equipments = {
 			fixed_ship_slot_5 = fixed_ship_slot_1
 			fixed_ship_slot_6 = fixed_ship_slot_1
 			fixed_ship_slot_7 = fixed_ship_slot_1
-
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -1205,14 +1206,7 @@ equipments = {
 					ship_torpedo
 				}
 			}
-			rear_2_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_anti_air
-					ship_depth_charge
-				}
-			}
-			
+
 			# 以下为新增
 			mid_4_custom_slot = fixed_ship_slot_1
 			mid_5_custom_slot = mid_4_custom_slot
@@ -1225,6 +1219,14 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+
+			rear_2_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_anti_air
+					ship_depth_charge
+				}
+			}
 		}
 		default_modules = {
 			fixed_ship_battery_slot = empty
@@ -1254,7 +1256,7 @@ equipments = {
 		naval_speed = 30
 		reliability = 0.9
 		
-		naval_range = 4000
+		naval_range = 3500
 		naval_dominance_factor = 120
 		max_strength = 140		
 		
@@ -1266,7 +1268,7 @@ equipments = {
 			steel = 3
 		}
 		
-		manpower = 960
+		manpower = 900
 	}
 	ship_hull_cruiser_panzerschiff = {
 		abbreviation = "hbf"
@@ -1274,15 +1276,16 @@ equipments = {
 		visual_level = 0
 		archetype = ship_hull_cruiser
 		priority = 1850
-		manpower = 1800
-		build_cost_ic = 3500
+		manpower = 1200
+		build_cost_ic = 2800
 		naval_speed = 23
-		surface_visibility = 22
+		surface_visibility = 18
 		naval_range = 7500
 		max_strength = 220
 		naval_dominance_factor = 130
 		resources = {
 			steel = 3
+			chromium = 1
 		}
 		module_slots = {
 			fixed_ship_battery_slot = {
@@ -1295,7 +1298,7 @@ equipments = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_armor_slot = inherit
-						
+
 			# 以下fixed_ship_slot为新增
 			fixed_ship_slot_1 =  inherit
 			fixed_ship_slot_2 = fixed_ship_slot_1
@@ -1304,7 +1307,6 @@ equipments = {
 			fixed_ship_slot_5 = fixed_ship_slot_1
 			fixed_ship_slot_6 = fixed_ship_slot_1
 			fixed_ship_slot_7 = fixed_ship_slot_1
-
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -1331,7 +1333,7 @@ equipments = {
 					ship_torpedo
 				}
 			}
-			
+
 			# 以下为新增
 			mid_4_custom_slot = fixed_ship_slot_1
 			mid_5_custom_slot = mid_4_custom_slot
@@ -1344,6 +1346,7 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+
 		}
 
 		default_modules = {
@@ -1360,17 +1363,18 @@ equipments = {
 		archetype = ship_hull_cruiser
 		priority = 1850
 		
-		manpower = 1800
-		build_cost_ic = 3500
+		manpower = 1000
+		build_cost_ic = 1500
 		resources = {
-			steel = 3
+			steel = 2
 		}
 
 		hg_attack = 0
 		naval_speed = 20
 		reliability = 0.80
-		surface_visibility = 20
-		naval_range = 1500
+		surface_visibility = 16
+		max_strength = 110
+		naval_range = 2000
 		naval_dominance_factor = 100
 		module_slots = {
 			fixed_ship_battery_slot = {
@@ -1383,7 +1387,7 @@ equipments = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_armor_slot = inherit
-						
+
 			# 以下fixed_ship_slot为新增
 			fixed_ship_slot_1 =  inherit
 			fixed_ship_slot_2 = fixed_ship_slot_1
@@ -1392,7 +1396,6 @@ equipments = {
 			fixed_ship_slot_5 = fixed_ship_slot_1
 			fixed_ship_slot_6 = fixed_ship_slot_1
 			fixed_ship_slot_7 = fixed_ship_slot_1
-
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -1422,7 +1425,7 @@ equipments = {
 					ship_mine_layer
 				}
 			}
-			
+
 			# 以下为新增
 			mid_4_custom_slot = fixed_ship_slot_1
 			mid_5_custom_slot = mid_4_custom_slot
@@ -1435,6 +1438,7 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+
 		}
 
 		default_modules = {
@@ -1470,7 +1474,7 @@ equipments = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_armor_slot = inherit
-						
+
 			# 以下fixed_ship_slot为新增
 			fixed_ship_slot_1 =  inherit
 			fixed_ship_slot_2 = fixed_ship_slot_1
@@ -1479,7 +1483,6 @@ equipments = {
 			fixed_ship_slot_5 = fixed_ship_slot_1
 			fixed_ship_slot_6 = fixed_ship_slot_1
 			fixed_ship_slot_7 = fixed_ship_slot_1
-
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -1519,8 +1522,7 @@ equipments = {
 					ship_medium_battery
 				}
 			}
-			rear_2_custom_slot = rear_1_custom_slot
-			
+
 			# 以下为新增
 			mid_4_custom_slot = fixed_ship_slot_1
 			mid_5_custom_slot = mid_4_custom_slot
@@ -1533,6 +1535,8 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+
+			rear_2_custom_slot = rear_1_custom_slot
 		}
 
 		default_modules = {
