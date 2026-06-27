@@ -141,7 +141,7 @@ I'm too lazy, so all newly added slots are universal slots. All available option
 
 This is caused by a mod conflict. Check which other mods have modified `plane_airframes.txt`, and manually resolve the conflict by referring to the development guidelines in `README.md`.  
 
-#### Does the AI use the ship slots or do they just use preexisting designs?
+#### Does the AI use the plane slots or do they just use preexisting designs?
 
 AI only uses preset templates, and this fact can be verified via the `tag` command in the console.
 
