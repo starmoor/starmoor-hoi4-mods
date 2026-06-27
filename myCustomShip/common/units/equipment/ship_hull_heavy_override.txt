@@ -139,8 +139,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 		
@@ -263,8 +261,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 
@@ -377,8 +373,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 		
@@ -473,8 +467,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 
@@ -563,8 +555,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 
@@ -656,8 +646,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 
@@ -753,8 +741,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 
@@ -875,8 +861,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 
@@ -981,8 +965,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 		
@@ -1294,8 +1276,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 		default_modules = {
@@ -1441,8 +1421,6 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
-			mid_15_custom_slot = mid_4_custom_slot
-			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 		default_modules = {
