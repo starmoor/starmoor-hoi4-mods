@@ -124,7 +124,7 @@ equipments = {
 					ship_carrier_armor
 				}
 			}
-			# 上层新增 11 个槽位，超出上限部分不显示
+			# 上层新增 mid_4~16 槽位（GUI 显示上限需游戏内确认）
 
 			# 以下为新增
 			mid_4_custom_slot = fixed_ship_slot_1
@@ -138,6 +138,8 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+			mid_15_custom_slot = mid_4_custom_slot
+			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 
@@ -287,6 +289,8 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+			mid_15_custom_slot = mid_4_custom_slot
+			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 
@@ -382,6 +386,8 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+			mid_15_custom_slot = mid_4_custom_slot
+			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 		default_modules = {
@@ -484,6 +490,8 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+			mid_15_custom_slot = mid_4_custom_slot
+			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 		default_modules = {
@@ -594,6 +602,8 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+			mid_15_custom_slot = mid_4_custom_slot
+			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 		default_modules = {
@@ -667,6 +677,8 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+			mid_15_custom_slot = mid_4_custom_slot
+			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 
@@ -818,6 +830,8 @@ equipments = {
 			mid_12_custom_slot = mid_4_custom_slot
 			mid_13_custom_slot = mid_4_custom_slot
 			mid_14_custom_slot = mid_4_custom_slot
+			mid_15_custom_slot = mid_4_custom_slot
+			mid_16_custom_slot = mid_4_custom_slot
 
 		}
 		default_modules = {
