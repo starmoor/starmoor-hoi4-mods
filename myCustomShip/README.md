@@ -19,7 +19,10 @@
 4. 理解并修改。
 5. 修改完成后删掉源 mod 文件（去掉后缀的那个
 6. 开始 debug。启动参数加上`-debug`，编辑器打开'~/Documents/Paradox\ Interactive/Hearts\ of\ Iron\ IV/logs/error.log'. 走一遍流程确保没有错误。
-7. 将文件加上`_override`等后缀, 而不是完全覆盖源文件来最大化兼容性。之所以放在最后一步改名，是因为会使`error.log`中多出因为覆盖而产生的报错干扰 debug。
+7. **equipment 用同名覆盖、GUI 用 `_override` 后缀**：
+   - `common/units/equipment/*.txt`（机型定义）用**与原版同名**（如 `ship_hull_cruiser.txt`）做文件级覆盖。**不要**加 `_override` 后缀——HOI4 会把不同名的 equipment 文件与原版**合并**，导致 `module_count_limit` 重复报 `"A limit for module X already exists"`、且 mod 的数量上限被原版覆盖而失效。
+   - `interface/*.gui`（设计器界面）相反，**必须**用 `_override` 后缀（HOI4 GUI 的窗口级覆盖机制）。
+   - 代价：equipment 同名覆盖不兼容其他改同文件的 mod（后者赢者通吃）；但 equipment 是整体定义、本就难与同类 mod 共存。
 
 ### 具体改动
 
