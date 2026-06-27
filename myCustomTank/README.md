@@ -29,14 +29,14 @@
 
 ### 修改涉及文件：
 
-- `common/units/equipment/tank_classis.txt`
+- `common/units/equipment/tank_chassis.txt`
 - `interface/tank_designer_view.gui`
 
 ### Q&A
 
 #### 虽然有槽位但是上锁了无法选择
 
-存在 mod 冲突，检查其他哪些 mod 修改了`tank_classis.txt`，结合 `README.md` 中的开发指南手动解决冲突。
+存在 mod 冲突，检查其他哪些 mod 修改了`tank_chassis.txt`，结合 `README.md` 中的开发指南手动解决冲突。
 
 #### AI 会使用这些槽位吗？
 
@@ -52,7 +52,7 @@ AI 只会使用预设模板，可以通过控制台`tag`验证这一事实。
 
 ## Unlock tank slots
 
-- Added 8 new slots to the tank designer. These and below do not affect or modify existing slots.
+- Added 8 new slots to the tank designer. These additions do not affect or modify existing slots.
 - The options for each new slot are copied from the original slots.
 - The maximum count for each component has been increased by 10 times.
 
@@ -62,16 +62,16 @@ For the special project "Land Cruiser":
 
 ### Modified Files:
 
-- `common/units/equipment/tank_classis.txt`
+- `common/units/equipment/tank_chassis.txt`
 - `interface/tank_designer_view.gui`
 
 ### Q&A
 
 #### Slots exist but are locked and cannot be selected
 
-There is a mod conflict. Check which other mods have modified `tank_classis.txt`and manually resolve the conflict using the guidelines in the `README.md`.
+There is a mod conflict. Check which other mods have modified `tank_chassis.txt` and manually resolve the conflict using the guidelines in the `README.md`.
 
-#### Does the AI use the ship slots or do they just use preexisting designs?
+#### Does the AI use the tank slots or does it just use preexisting designs?
 
 AI only uses preset templates, and this fact can be verified via the `tag` command in the console.
 
@@ -93,14 +93,14 @@ Since each file involved covers a wide area, adapting for other mods would requi
 
 ### Измененные файлы:
 
-- `common/units/equipment/tank_classis.txt`
+- `common/units/equipment/tank_chassis.txt`
 - `interface/tank_designer_view.gui`
 
 ### Вопросы и ответы
 
 #### Слоты существуют, но заблокированы и не могут быть выбраны
 
-Произошел конфликт модов. Проверьте, какие другие моды изменили `tank_classis.txt`, и вручную разрешите конфликт, используя руководства в `README.md`.
+Произошел конфликт модов. Проверьте, какие другие моды изменили `tank_chassis.txt`, и вручную разрешите конфликт, используя руководства в `README.md`.
 
 #### Использует ли ИИ эти слоты или он использует только готовые шаблоны?
 
