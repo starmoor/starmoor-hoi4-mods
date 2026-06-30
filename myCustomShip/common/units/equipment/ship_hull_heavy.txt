@@ -86,7 +86,11 @@ equipments = {
 					ship_heavy_armor
 					# 反潜装备
 					ship_depth_charge
-					# 水雷发射器
+					# 水雷（布雷）
+					ship_mine_layer
+					# 水雷（扫雷）
+					ship_mine_warfare
+					# 鱼雷发射器
 					ship_torpedo
 					# 飞机设施
 					ship_airplane_launcher
