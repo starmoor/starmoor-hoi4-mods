@@ -49,7 +49,11 @@ carrier_ship_nuclear_engine
 ship_heavy_armor
 # 反潜装备
 ship_depth_charge
-# 水雷发射器
+# 水雷（布雷）
+ship_mine_layer
+# 水雷（扫雷）
+ship_mine_warfare
+# 鱼雷发射器
 ship_torpedo
 # 飞机设施
 ship_airplane_launcher
@@ -65,7 +69,7 @@ ship_extra_fuel_tank
 在常规舰艇的基础上增加了：
 
 ```
-# 水雷舱
+# 鱼雷舱
 ship_torpedo_sub
 # 甲板炮
 ship_light_battery_sub
@@ -81,6 +85,8 @@ ship_nuclear_rocket
 ship_submarine_deck_space
 
 ```
+
+> 注：潜艇的水雷设备使用水面舰艇版本（`ship_mine_layer` 布雷 + `ship_mine_warfare` 扫雷），而非潜艇专用布雷模块 `ship_mine_layer_sub`，以便布雷与扫雷在设计师中归入同一分组。
 
 #### 航母新增槽位中的可选项
 
