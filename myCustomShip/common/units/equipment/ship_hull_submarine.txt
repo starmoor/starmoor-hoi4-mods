@@ -66,6 +66,8 @@ equipments = {
 					ship_depth_charge
 					# 水雷（潜艇布雷）
 					ship_mine_layer_sub
+					# 水雷（扫雷）
+					ship_mine_warfare
 					# 鱼雷舱
 					ship_torpedo_sub
 					# 飞机设施
