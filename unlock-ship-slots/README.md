@@ -1,20 +1,18 @@
-# Unlock ship slots
+# Unlock ship slots — 本地说明与适配手册
 
 [English](#english) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) · [GitHub](https://github.com/starmoor/starmoor-hoi4-mods)
 
-扩展《钢铁雄心 IV》舰船设计器槽位与模块上限的独立 Mod，当前适配版本 `1.20.*`。
+本文件面向打开了 Mod 本地目录、想排查冲突或自行适配其他大型 Mod（如 RT56、KR、UTTNH 等）的玩家。当前适配版本：`1.20.*`。
 
-## 功能介绍
+## 改动一览与涉及文件
 
-- 上下两栏共至少增加 14 个槽位（下层扩展至 14 槽、上层扩展至 17 槽），*不影响原有槽位及可选项*。
-- 调整主力舰标志图标位置，避免与扩展槽位重叠。
+- 舰船设计器下层扩展至 14 槽、上层扩展至 17 槽，*不改动原有槽位及可选项*。
+- 调整主力舰标志图标位置，避免与新增槽位重叠。
 - 雷达、装甲等部件数量上限提升至原版的 10 倍。
-- 潜艇新增槽位可搭载深水炸弹、舰炮、防空炮与潜艇航母机库，单艘潜艇即可兼顾反潜、水面打击与制空任务。
-- 冰航母原引擎槽位支持航母核动力引擎。
-- 内置简体中文、英文、俄文三语新增槽位本地化。
+- 潜艇新增槽位支持深水炸弹、舰炮、防空炮与潜艇航母机库；冰航母原引擎槽支持航母核动力引擎。
+- 内置简体中文、英文、俄文三语槽位本地化。
 
-## 涉及文件
-
+涉及文件：
 - `common/units/equipment/ship_hull_carrier.txt`
 - `common/units/equipment/ship_hull_cruiser.txt`
 - `common/units/equipment/ship_hull_heavy.txt`
@@ -23,44 +21,29 @@
 - `interface/equipmentdesignerview_override.gui`
 - `localisation/{simp_chinese,english,russian}/my_custom_ship_slots_l_*.yml`
 
-## Q&A
+## 冲突排查与自行适配
 
-### 虽然有槽位但是上锁了无法选择
+如果游戏中看到新增槽位但全部上锁无法选择，说明其他 Mod 覆盖了同名的 `ship_hull_*.txt`。可按以下三种方式处理：
 
-存在 Mod 冲突。请检查其他哪些 Mod 修改了 `ship_hull_*.txt`，先尝试在启动器播放集中将本 Mod 放到更靠后的加载顺序；若仍冲突，可参考下方 [自行适配与开发指南](#自行适配与开发指南) 手动合并。
+1. **调整加载顺序**：在 Paradox 启动器播放集中将本 Mod 拖到冲突 Mod 之后，先尝试是否能正常游玩。
+2. **用 AI 自动生成本地兼容补丁（推荐）**：用 Claude Code / Cursor / Codex 等 AI 工具打开本目录，直接让它阅读同目录下的 [AI_ADAPT_GUIDE.md](AI_ADAPT_GUIDE.md) 并为目标 Mod 生成独立本地补丁。
+3. **手动 Diff 合并**：
+   1. 将本目录中冲突的 `ship_hull_*.txt` 临时改名备份（例如去掉 `.txt` 后缀，避免被游戏加载）。
+   2. 将目标 Mod（或新版原版游戏）的同名 `ship_hull_*.txt` 复制过来。
+   3. 用 Diff 工具比对备份文件与新文件，将新增槽位和 10 倍 `module_count_limit` 合并进新文件。
+   4. 删除临时备份，带 `-debug` 启动游戏并检查 `logs/error.log` 确认无新增报错。
 
-### AI 会使用这些槽位吗？
+## 核心规则与调试
 
-不会。AI 只会使用预设模板，可以通过控制台 `tag` 切换国家验证。
+- **同名覆盖装备文件，`_override` 覆盖界面文件**：
+  - `common/units/equipment/ship_hull_*.txt` 必须与原版同名做整文件覆盖，**不要**加 `_override` 后缀，否则 HOI4 会合并定义并报 `module_count_limit` 重复错误。
+  - `interface/equipmentdesignerview_override.gui` 必须使用 `_override` 后缀，且只保留被修改的单个顶层 `containerWindowType`（不要复制原版其余未修改的顶层窗口）。
+- **槽位命名与排序**：
+  - 仅修改各船体首级 archetype（如 `ship_hull_heavy`），后续型号自动继承。
+  - 下层槽位命名 `fixed_ship_slot_x`（从 1 开始，驱逐舰与潜艇需 `x > 7`）；上层槽位命名 `mid_x_custom_slot`（从 4 开始）。必须保留 `fixed` / `mid` 前缀以确保排序正确。
+- **热重载**：游戏内控制台输入 [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) 可不重启直接重载装备定义。
 
-### 可以为其他大型 Mod 做适配吗？
-
-由于 HOI4 的 `common/units/equipment/*.txt` 不支持局部合并，每个适配补丁都必须跟随目标 Mod 的每次更新同步维护，工作量过大，因此不计划维护各大型 Mod 的官方适配补丁。如果你想用 AI 工具（如 Claude Code、Cursor、Codex）自行生成本地兼容补丁，可直接把本目录中的 [AI_ADAPT_GUIDE.md](AI_ADAPT_GUIDE.md) 交给 AI 执行，或参考下方指南手动合并。
-
-## 自行适配与开发指南
-
-### 核心规则
-
-1. **同名覆盖装备文件，`_override` 覆盖界面文件**：
-   - `common/units/equipment/*.txt` 必须与原版同名做整文件覆盖，**不要**加 `_override` 后缀；否则 HOI4 会将新文件与原版合并，导致 `module_count_limit` 重复报错并被原版上限覆盖。
-   - `interface/*.gui` 相反，必须使用 `_override` 后缀，以窗口级方式覆盖原版设计器界面，且只保留被修改的单个顶层 `containerWindowType`（不要复制原版其余未修改的顶层窗口）。
-2. **槽位命名与排序**：
-   - 仅在各船体首级定义（如 `ship_hull_heavy`）中修改槽位，后续型号通过继承生效。
-   - 下层槽位命名为 `fixed_ship_slot_x`（`x` 从 1 开始，超出界面显示数量的部分会自动隐藏；驱逐舰与潜艇原生下层槽位较少，`x` 上限需大于 7）。
-   - 上层槽位命名为 `mid_x_custom_slot`（原版中段槽位最大到 3，因此 `x` 从 4 开始）。
-   - 命名需以 `fixed` / `mid` 开头，游戏会据此对设计器槽位排序。
-3. **热重载与调试**：
-   - 启动参数加上 `-debug`，修改后查看 HOI4 日志目录中的 `logs/error.log`，确保无新增报错。
-   - 游戏中可通过控制台命令 [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) 在不重启的情况下重载装备定义。
-
-### 手动合并 / 版本升级流程
-
-1. 将当前 Mod 中需要合并的 `ship_hull_*.txt` 临时改名备份（例如去掉 `.txt` 后缀，避免被游戏加载）。
-2. 将新版游戏或目标 Mod 的同名 `ship_hull_*.txt` 复制到 `common/units/equipment/`。
-3. 用 Diff 工具比对备份文件与新文件，将新增槽位和 10 倍 `module_count_limit` 合并进新文件。
-4. 删除临时备份文件，使用 `-debug` 启动游戏并打开舰船设计器验证无报错。
-
-各船体新增槽位允许的模块类别清单见文末 [新增槽位模块类别参考](#新增槽位模块类别参考--module-categories-reference)。
+各船体新增槽位允许的模块类别见文末 [新增槽位模块类别参考](#新增槽位模块类别参考--module-categories-reference)。
 
 ---
 
@@ -68,19 +51,17 @@
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) · [GitHub](https://github.com/starmoor/starmoor-hoi4-mods)
 
-A standalone *Hearts of Iron IV* mod that expands ship designer module slots and limits. Supported game version: `1.20.*`.
+Local reference and adaptation manual for players troubleshooting conflicts or adapting this mod to overhaul mods (RT56, Kaiserreich, UTTNH, etc.). Supported game version: `1.20.*`.
 
-## Features
+## What This Mod Changes
 
-- Adds at least 14 extra slots across the top and bottom rows (14 bottom slots, 17 top slots total) *without altering existing slots or their available options*.
-- Adjusts the capital ship badge position so it does not overlap with the expanded slots.
+- Expands the ship designer to 14 bottom slots and 17 top slots *without altering existing slots or their options*.
+- Adjusts the capital ship badge position to avoid overlapping the expanded slots.
 - Increases module count limits (radar, armor, etc.) to 10× vanilla.
-- Submarines can mount depth charges, naval guns, anti-air, and submarine carrier hangars in the new slots, allowing a single submarine to cover ASW, surface combat, and air cover.
-- Adds carrier nuclear engine support to the original engine slot of the Ice Carrier.
-- Includes Simplified Chinese, English, and Russian localisation for the added slots.
+- Allows submarines to mount depth charges, naval guns, anti-air, and submarine carrier hangars; adds carrier nuclear engine support to the Ice Carrier's engine slot.
+- Includes Simplified Chinese, English, and Russian slot localisations.
 
-## Modified & Added Files
-
+Modified & added files:
 - `common/units/equipment/ship_hull_carrier.txt`
 - `common/units/equipment/ship_hull_cruiser.txt`
 - `common/units/equipment/ship_hull_heavy.txt`
@@ -89,44 +70,29 @@ A standalone *Hearts of Iron IV* mod that expands ship designer module slots and
 - `interface/equipmentdesignerview_override.gui`
 - `localisation/{simp_chinese,english,russian}/my_custom_ship_slots_l_*.yml`
 
-## FAQ
+## Conflict Resolution & Adaptation
 
-### Slots appear in the designer, but they are locked
+If extra slots appear in the designer but are locked, another mod is overriding `ship_hull_*.txt`. Three ways to resolve it:
 
-This indicates a mod conflict. Check which other mod edits `ship_hull_*.txt`, try placing this mod lower in your launcher load order, or merge the files manually using the [Manual Adaptation & Development Guide](#manual-adaptation--development-guide) below.
+1. **Adjust load order**: Move this mod lower than the conflicting mod in your Paradox Launcher playset.
+2. **Generate a local patch with AI (recommended)**: Open this folder in Claude Code / Cursor / Codex and ask it to follow [AI_ADAPT_GUIDE.md](AI_ADAPT_GUIDE.md) for your target mod.
+3. **Manual diff merge**:
+   1. Temporarily rename the conflicting `ship_hull_*.txt` in this folder (e.g., drop `.txt` so HOI4 ignores it).
+   2. Copy the target mod's (or updated vanilla) `ship_hull_*.txt` into `common/units/equipment/`.
+   3. Diff the backup against the new file and port over the added `module_slots` and 10× `module_count_limit` entries.
+   4. Delete the temporary backup, launch with `-debug`, and inspect `logs/error.log` for zero new errors.
 
-### Does the AI use the extra slots?
+## Core Rules & Debugging
 
-No. The AI only builds from preset templates, which you can verify using the `tag` console command.
+- **Same-name override for equipment, `_override` suffix for GUI**:
+  - `common/units/equipment/ship_hull_*.txt` must keep the exact vanilla filename. Never add `_override`, or HOI4 will merge definitions and throw duplicate `module_count_limit` errors.
+  - `interface/equipmentdesignerview_override.gui` must use `_override` and keep only the modified top-level `containerWindowType` (do not copy unmodified sibling windows).
+- **Slot naming & inheritance**:
+  - Edit only each hull's base archetype (`ship_hull_*`); higher tiers inherit automatically.
+  - Bottom slots use `fixed_ship_slot_x` (starting at `1`; destroyers and submarines need `x > 7`); top slots use `mid_x_custom_slot` (starting at `4`). Keep the `fixed` / `mid` prefixes for slot ordering.
+- **Hot reload**: Run [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) in the in-game console to reload equipment definitions without restarting.
 
-### Will you make compatibility patches for overhaul mods?
-
-HOI4 does not support partial merging for `common/units/equipment/*.txt`, so maintaining separate compatibility patches across every target mod update is not sustainable. If you use an AI coding agent (Claude Code, Cursor, Codex, etc.), point it at [AI_ADAPT_GUIDE.md](AI_ADAPT_GUIDE.md) in this folder to generate a local patch automatically, or merge manually using the guide below.
-
-## Manual Adaptation & Development Guide
-
-### Core Rules
-
-1. **Same-name override for equipment, `_override` suffix for GUI**:
-   - `common/units/equipment/*.txt` must keep the exact vanilla filename for file-level replacement. Do **not** add `_override`, or HOI4 will merge both files and throw duplicate `module_count_limit` errors while reverting the limits.
-   - `interface/*.gui` must use the `_override` suffix for window-level GUI replacement, keeping only the modified top-level `containerWindowType` without copying unmodified sibling windows from vanilla.
-2. **Slot naming & inheritance**:
-   - Edit only the base archetype of each hull (`ship_hull_*`); higher tiers inherit from it.
-   - Bottom-row slots use `fixed_ship_slot_x` (starting at `1`; excess indices stay hidden; destroyers and submarines need `x > 7`).
-   - Top-row slots use `mid_x_custom_slot` (starting at `4`, since vanilla mid slots go up to `3`).
-   - Keep the `fixed` / `mid` prefixes so the designer sorts slots correctly.
-3. **Reloading & debugging**:
-   - Launch with `-debug` and inspect `logs/error.log` in your HOI4 user directory to verify zero new errors.
-   - Use the [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) console command to reload equipment definitions without restarting.
-
-### Manual Merge / Update Workflow
-
-1. Temporarily rename the existing `ship_hull_*.txt` in this mod (for example, remove the `.txt` extension so the game ignores it).
-2. Copy the target mod's or updated vanilla `ship_hull_*.txt` into `common/units/equipment/`.
-3. Diff the backup against the new file and port over the added `module_slots` and 10× `module_count_limit` entries.
-4. Delete the temporary backup, launch with `-debug`, and verify the ship designer in-game.
-
-See [Module Categories Reference](#新增槽位模块类别参考--module-categories-reference) below for the full list of allowed module categories per hull.
+See [Module Categories Reference](#新增槽位模块类别参考--module-categories-reference) below for allowed module categories per hull.
 
 ---
 
