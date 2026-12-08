@@ -1,10 +1,11 @@
-# 只跟踪自定义 mod 目录
+# 只跟踪公开的 mod 目录与仓库元文件
 /*
 !/.gitignore
-!/myCustomPlane/
-!/myCustomShip/
-!/myCustomTank/
-!/.claude/
+!/README.md
+!/LICENSE
+!/unlock-ship-slots/
+!/unlock-plane-slots/
+!/unlock-tank-slots/
 
 .DS_Store
 */AboutMod
