@@ -22,7 +22,7 @@
 ### 修改内容
 
 - 坦克设计页面增加 8 个槽位，不影响原有槽位，不修改原有槽位。
-- 每个槽位的可选项在原有槽位基础上额外开放了各口径坦克主炮与喷火器
+- 每个槽位的可选项依照原有槽位复制而来
 - 每个部件数量的上限扩展为 10 倍
 
 针对特殊项目“陆地巡洋舰”:
@@ -56,7 +56,7 @@ AI 只会使用预设模板，可以通过控制台`tag`验证这一事实。
 ## Unlock tank slots
 
 - Added 8 new slots to the tank designer. These additions do not affect or modify existing slots.
-- The options for each new slot extend the original slots with all tank main armaments and flamethrowers.
+- The options for each new slot are copied from the original slots.
 - The maximum count for each component has been increased by 10 times.
 
 For the special project "Land Cruiser":
@@ -87,7 +87,7 @@ Since each file involved covers a wide area, adapting for other mods would requi
 ### Изменения
 
 - Добавлено 8 новых слотов в конструкторе танков. Эти и нижеперечисленные изменения не затрагивают и не изменяют существующие слоты.
-- Опции для каждого нового слота расширены по сравнению с оригинальными слотами и включают все основные танковые орудия и огнеметы.
+- Опции для каждого нового слота скопированы из оригинальных слотов.
 - Максимальное количество каждого компонента увеличено в 10 раз.
 
 Для специального проекта "Наземный крейсер":
