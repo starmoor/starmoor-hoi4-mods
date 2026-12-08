@@ -1,6 +1,6 @@
 # Unlock plane slots
 
-[English](#english) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) · [返回合集主页](../README.md)
+[English](#english) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) · [GitHub](https://github.com/starmoor/starmoor-hoi4-mods)
 
 扩展《钢铁雄心 IV》飞机设计器槽位与模块上限的独立 Mod，当前适配版本 `1.20.*`。
 
@@ -67,7 +67,7 @@
 
 # English
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) · [Back to Collection](../README.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) · [GitHub](https://github.com/starmoor/starmoor-hoi4-mods)
 
 A standalone *Hearts of Iron IV* mod that expands plane designer module slots and limits. Supported game version: `1.20.*`.
 

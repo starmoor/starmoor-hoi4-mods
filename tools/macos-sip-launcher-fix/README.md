@@ -23,7 +23,7 @@
 ### 第一步：安装 `steam-clean-env`
 
 按文末 [安装命令](#安装命令--install) 任选其一安装到 `~/.local/bin/steam-clean-env`：
-- **推荐（免编译）**：直接从 [GitHub Releases](../../releases) 下载预编译通用二进制（`steam-clean-env-macos-universal.tar.gz`）解压即可；若通过浏览器下载遇到 Gatekeeper 拦截，执行 `xattr -d com.apple.quarantine ~/.local/bin/steam-clean-env`。
+- **推荐（免编译）**：直接下载预编译通用二进制 [steam-clean-env-macos-universal.tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz) 解压即可；若通过浏览器下载遇到 Gatekeeper 拦截，执行 `xattr -d com.apple.quarantine ~/.local/bin/steam-clean-env`。
 - **源码编译**：克隆仓库后执行 `install.sh`（支持 `INSTALL_DIR` 自定义目录）或直接单命令拉取源码编译。
 
 安装成功后，终端会输出类似下面的两行提示：
@@ -81,7 +81,7 @@ Paradox Launcher hanging in the background with no window when launching *Hearts
 ### Step 1: Install `steam-clean-env`
 
 Choose any option in [Install](#安装命令--install) below to install to `~/.local/bin/steam-clean-env`:
-- **Recommended (prebuilt)**: Download `steam-clean-env-macos-universal.tar.gz` from [GitHub Releases](../../releases). If downloaded via a browser and blocked by Gatekeeper, run `xattr -d com.apple.quarantine ~/.local/bin/steam-clean-env`.
+- **Recommended (prebuilt)**: Download [steam-clean-env-macos-universal.tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz). If downloaded via a browser and blocked by Gatekeeper, run `xattr -d com.apple.quarantine ~/.local/bin/steam-clean-env`.
 - **Build from source**: Run `install.sh` from a local clone (override target directory with `INSTALL_DIR`) or compile directly from raw source.
 
 When finished, the command prints the exact line to copy:
@@ -121,7 +121,7 @@ Set this in Steam -> Game Properties -> General -> Launch Options:
 ```bash
 # Option A (Recommended): Prebuilt universal binary from GitHub Releases (no clang needed)
 mkdir -p ~/.local/bin && \
-curl -fsSL https://github.com/starmoor/starmoor-hoi4-mods/releases/latest/download/steam-clean-env-macos-universal.tar.gz \
+curl -fsSL https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz \
   | tar -xz -C ~/.local/bin && \
 echo "Launch Option: $HOME/.local/bin/steam-clean-env %command%"
 

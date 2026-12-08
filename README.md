@@ -6,13 +6,19 @@
 
 ## Mod 列表
 
-| Mod | 目录 | 简介 | 适配版本 | Steam 创意工坊 |
+| Mod | 目录 | 简介 | 适配版本 | 下载 |
 | --- | --- | --- | --- | --- |
-| **Unlock ship slots** | [`unlock-ship-slots/`](unlock-ship-slots/) | 舰船设计器下层扩展至 14 槽、上层扩展至 17 槽，新增万能槽位，雷达/装甲等部件数量上限 ×10 | `1.20.*` | [Workshop #3574521037](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) |
-| **Unlock plane slots** | [`unlock-plane-slots/`](unlock-plane-slots/) | 飞机设计器大幅扩展副武器与特殊功能万能槽位，支持战术/战略轰炸武器，部件数量上限 ×10 | `1.20.*` | [Workshop #3575118519](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) |
-| **Unlock tank slots** | [`unlock-tank-slots/`](unlock-tank-slots/) | 坦克设计器新增 8 个槽位、保持单主炮设计，部件数量上限 ×10；取消陆地巡洋舰 5 工厂限制并新增万能槽位 | `1.20.*` | [Workshop #3573741950](https://steamcommunity.com/sharedfiles/filedetails/?id=3573741950) |
+| **Unlock ship slots** | [`unlock-ship-slots/`](unlock-ship-slots/) | 舰船设计器下层扩展至 14 槽、上层扩展至 17 槽，新增万能槽位，雷达/装甲等部件数量上限 ×10 | `1.20.*` | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) · [ZIP](https://github.com/starmoor/starmoor-hoi4-mods/releases/latest/download/unlock-ship-slots.zip) |
+| **Unlock plane slots** | [`unlock-plane-slots/`](unlock-plane-slots/) | 飞机设计器大幅扩展副武器与特殊功能万能槽位，支持战术/战略轰炸武器，部件数量上限 ×10 | `1.20.*` | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) · [ZIP](https://github.com/starmoor/starmoor-hoi4-mods/releases/latest/download/unlock-plane-slots.zip) |
+| **Unlock tank slots** | [`unlock-tank-slots/`](unlock-tank-slots/) | 坦克设计器新增 8 个槽位、保持单主炮设计，部件数量上限 ×10；取消陆地巡洋舰 5 工厂限制并新增万能槽位 | `1.20.*` | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3573741950) · [ZIP](https://github.com/starmoor/starmoor-hoi4-mods/releases/latest/download/unlock-tank-slots.zip) |
 
 各 Mod 的详细说明、本地化支持与冲突排查指南见对应子目录的 `README.md`。
+
+## 实用工具
+
+| 工具 | 目录 | 简介 | 下载 |
+| --- | --- | --- | --- |
+| **macOS SIP 启动器修复** | [`tools/macos-sip-launcher-fix/`](tools/macos-sip-launcher-fix/) | 解决 Apple Silicon Mac 关闭 SIP 后 Steam 启动 Paradox 启动器卡死无窗口的问题 | [tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz) |
 
 ## 实用工具
 
@@ -45,13 +51,19 @@ A collection of standalone *Hearts of Iron IV* mods and utility tools. Each mod 
 
 ## Mods
 
-| Mod | Directory | Summary | Game Version | Steam Workshop |
+| Mod | Directory | Summary | Game Version | Download |
 | --- | --- | --- | --- | --- |
-| **Unlock ship slots** | [`unlock-ship-slots/`](unlock-ship-slots/) | Expands ship designer to 14 bottom and 17 top slots with universal module options; 10× module count limits | `1.20.*` | [Workshop #3574521037](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) |
-| **Unlock plane slots** | [`unlock-plane-slots/`](unlock-plane-slots/) | Expands plane designer auxiliary weapon and special slots with universal options including tactical/strategic bombs; 10× module count limits | `1.20.*` | [Workshop #3575118519](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) |
-| **Unlock tank slots** | [`unlock-tank-slots/`](unlock-tank-slots/) | Adds 8 extra tank designer slots while keeping a single main gun, 10× module count limits; removes Land Cruiser 5-factory limit and adds universal slots | `1.20.*` | [Workshop #3573741950](https://steamcommunity.com/sharedfiles/filedetails/?id=3573741950) |
+| **Unlock ship slots** | [`unlock-ship-slots/`](unlock-ship-slots/) | Expands ship designer to 14 bottom and 17 top slots with universal module options; 10× module count limits | `1.20.*` | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) · [ZIP](https://github.com/starmoor/starmoor-hoi4-mods/releases/latest/download/unlock-ship-slots.zip) |
+| **Unlock plane slots** | [`unlock-plane-slots/`](unlock-plane-slots/) | Expands plane designer auxiliary weapon and special slots with universal options including tactical/strategic bombs; 10× module count limits | `1.20.*` | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) · [ZIP](https://github.com/starmoor/starmoor-hoi4-mods/releases/latest/download/unlock-plane-slots.zip) |
+| **Unlock tank slots** | [`unlock-tank-slots/`](unlock-tank-slots/) | Adds 8 extra tank designer slots while keeping a single main gun, 10× module count limits; removes Land Cruiser 5-factory limit and adds universal slots | `1.20.*` | [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3573741950) · [ZIP](https://github.com/starmoor/starmoor-hoi4-mods/releases/latest/download/unlock-tank-slots.zip) |
 
 See each mod's subdirectory `README.md` for full details, localisation coverage, and conflict notes.
+
+## Tools
+
+| Tool | Directory | Summary | Download |
+| --- | --- | --- | --- |
+| **macOS SIP Launcher Fix** | [`tools/macos-sip-launcher-fix/`](tools/macos-sip-launcher-fix/) | Fixes Paradox Launcher hanging without a window when launching from Steam on Apple Silicon macOS with SIP disabled | [tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz) |
 
 ## Tools
 

@@ -8,16 +8,15 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v1.20.0 or macos-sip-launcher-fix-v1.0.0)'
+        description: 'Release tag (e.g. v1.20 or macos-sip-launcher-fix-v1.0.0)'
         required: true
         type: string
       scope:
         description: 'What to build and publish'
         required: true
-        default: 'all'
+        default: 'mods'
         type: choice
         options:
-          - all
           - mods
           - macos-sip-launcher-fix
 
@@ -25,38 +24,32 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    runs-on: macos-latest
+  release-mods:
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref_name, 'v')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.scope == 'mods')
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Determine tag and scope
+      - name: Determine tag
         id: meta
         run: |
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            TAG="${{ inputs.tag }}"
-            SCOPE="${{ inputs.scope }}"
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
           else
-            TAG="${GITHUB_REF_NAME}"
-            if [[ "$TAG" == macos-sip-launcher-fix-* ]]; then
-              SCOPE="macos-sip-launcher-fix"
-            else
-              SCOPE="all"
-            fi
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
           fi
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "scope=$SCOPE" >> "$GITHUB_OUTPUT"
 
       - name: Package HOI4 mods
-        if: steps.meta.outputs.scope == 'all' || steps.meta.outputs.scope == 'mods'
         run: |
           mkdir -p dist
           STAGE="$(mktemp -d)"
           for mod in unlock-ship-slots unlock-plane-slots unlock-tank-slots; do
             rm -rf "$STAGE"/*
             cp -R "$mod" "$STAGE/$mod"
-            rm -rf "$STAGE/$mod/AboutMod" "$STAGE/$mod/.DS_Store" "$STAGE/$mod/README.md"
+            rm -rf "$STAGE/$mod/AboutMod" "$STAGE/$mod/.DS_Store"
             find "$STAGE/$mod" -name '.DS_Store' -delete
 
             # Strip [DEV] suffix and remote_file_id for clean manual local install
@@ -72,8 +65,53 @@ jobs:
           done
           rm -rf "$STAGE"
 
+      - name: Generate SHA256SUMS
+        run: |
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Publish HOI4 Mods Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          NOTES_FILE="$(mktemp)"
+          {
+            echo "## 附件说明 / Release Assets"
+            echo ""
+            echo "- \`unlock-ship-slots.zip\` / \`unlock-plane-slots.zip\` / \`unlock-tank-slots.zip\`：HOI4 手动安装包（已自动移除 \`[DEV]\` 标记，直接解压到 HOI4 本地 \`mod/\` 目录即可）。"
+            echo "- \`SHA256SUMS.txt\`：全部发布文件的 SHA-256 校验值。"
+          } > "$NOTES_FILE"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* \
+              --title "$TAG" \
+              --notes-file "$NOTES_FILE" \
+              --generate-notes
+          fi
+          rm -f "$NOTES_FILE"
+
+  release-macos-tool:
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref_name, 'macos-sip-launcher-fix-v')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.scope == 'macos-sip-launcher-fix')
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Determine tag
+        id: meta
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build macOS universal steam-clean-env
-        if: steps.meta.outputs.scope == 'all' || steps.meta.outputs.scope == 'macos-sip-launcher-fix'
         run: |
           mkdir -p dist
           STAGE="$(mktemp -d)"
@@ -92,22 +130,16 @@ jobs:
           (cd dist && shasum -a 256 * > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
-      - name: Publish GitHub Release
+      - name: Publish macOS Tool Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.meta.outputs.tag }}
-          SCOPE: ${{ steps.meta.outputs.scope }}
         run: |
           NOTES_FILE="$(mktemp)"
           {
             echo "## 附件说明 / Release Assets"
             echo ""
-            if [[ "$SCOPE" == "all" || "$SCOPE" == "mods" ]]; then
-              echo "- \`unlock-ship-slots.zip\` / \`unlock-plane-slots.zip\` / \`unlock-tank-slots.zip\`：HOI4 手动安装包（已自动移除 \`[DEV]\` 标记，直接解压到 HOI4 本地 \`mod/\` 目录即可）。"
-            fi
-            if [[ "$SCOPE" == "all" || "$SCOPE" == "macos-sip-launcher-fix" ]]; then
-              echo "- \`steam-clean-env-macos-universal.tar.gz\`：macOS 关闭 SIP 时 Paradox 启动器修复工具预编译通用二进制（\`arm64\` + \`x86_64\`，免装 Xcode CLT）。详见 [tools/macos-sip-launcher-fix/README.md](tools/macos-sip-launcher-fix/README.md)。"
-            fi
+            echo "- \`steam-clean-env-macos-universal.tar.gz\`：macOS 关闭 SIP 时 Paradox 启动器修复工具预编译通用二进制（\`arm64\` + \`x86_64\`，免装 Xcode CLT）。详见 [tools/macos-sip-launcher-fix/README.md](tools/macos-sip-launcher-fix/README.md)。"
             echo "- \`SHA256SUMS.txt\`：全部发布文件的 SHA-256 校验值。"
           } > "$NOTES_FILE"
 
@@ -117,6 +149,7 @@ jobs:
             gh release create "$TAG" dist/* \
               --title "$TAG" \
               --notes-file "$NOTES_FILE" \
+              --latest=false \
               --generate-notes
           fi
           rm -f "$NOTES_FILE"
