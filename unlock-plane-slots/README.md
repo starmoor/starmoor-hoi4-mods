@@ -121,6 +121,10 @@ AI 只会使用预设模板，可以通过控制台`tag`验证这一事实。
 由于涉及到的每个文件覆盖面积很广，如果适配 mod 每次更新时工作量会非常大。所以不考虑适配各种 mod。如果您有兴趣，可以参考 mod 文件中的指南自行适配。不过您可以尝试调整本 mod 排序使其覆盖其他mod 相关内容，尝试是否正常运行。
 
 
+### 开源与反馈
+
+本 Mod 已在 GitHub 开源，源码、手动安装包、更新记录与问题反馈请访问：[starmoor-hoi4-mods](https://github.com/starmoor/starmoor-hoi4-mods)。如果觉得好用，欢迎点个 Star。
+
 ## Unlock plane slots 
 
 Modified the  Plane Designer  
@@ -158,6 +162,10 @@ Strategic weapons (`strat_weapon`) and tactical weapons (`tac_weapon`) have now 
 Since each file involved covers a wide area, adapting for other mods would require significant work with each update. Therefore, we do not plan to adapt for various mods. If you are interested, you can refer to the guidelines in the mod files to adapt it yourself. However, you can try adjusting the load order of this mod to override other mod-related content and see if it works properly.
 
 
+### Source Code & Feedback
+
+This mod is open source on GitHub. Source code, manual release downloads, and issue tracking are available at [starmoor-hoi4-mods](https://github.com/starmoor/starmoor-hoi4-mods). Stars are always appreciated!
+
 ## Разблокировка слотов самолетов
 
 Изменен конструктор самолетов
@@ -194,3 +202,7 @@ Since each file involved covers a wide area, adapting for other mods would requi
 #### Можно ли адаптировать этот мод для xx мода?
 
 Поскольку каждый задействованный файл охватывает большую область, адаптация для других модов потребует значительной работы при каждом обновлении. Поэтому мы не планируем адаптировать для различных модов. Если вы заинтересованы, вы можете обратиться к руководству в файлах мода, чтобы адаптировать его самостоятельно. Однако вы можете попробовать изменить порядок загрузки этого мода, чтобы он переопределял содержимое других модов, и посмотреть, работает ли это правильно.
+
+### Исходный код и обратная связь
+
+Мод открыт на GitHub. Исходный код, архивы для ручной установки и сообщения об ошибках доступны в репозитории [starmoor-hoi4-mods](https://github.com/starmoor/starmoor-hoi4-mods). Будем рады вашей звезде на GitHub!
