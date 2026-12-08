@@ -118,6 +118,11 @@ equipments = {
 					tank_suspension_type
 					tank_engine_type
 					tank_armor_type
+					tank_small_main_armament
+					tank_medium_main_armament
+					tank_heavy_main_armament
+					tank_super_heavy_main_armament
+					tank_flamethrower
 				}
 			}
 			special_type_slot_6 = special_type_slot_5
@@ -407,12 +412,17 @@ equipments = {
 			special_type_slot_5 = {
 				required = no
 				allowed_module_categories = {
-					tank_radio_module
 					tank_special_module
+					tank_radio_module
 					tank_secondary_turret
 					tank_suspension_type
 					tank_engine_type
 					tank_armor_type
+					tank_small_main_armament
+					tank_medium_main_armament
+					tank_heavy_main_armament
+					tank_super_heavy_main_armament
+					tank_flamethrower
 				}
 			}
 			special_type_slot_6 = special_type_slot_5
@@ -706,6 +716,11 @@ equipments = {
 					tank_suspension_type
 					tank_engine_type
 					tank_armor_type
+					tank_small_main_armament
+					tank_medium_main_armament
+					tank_heavy_main_armament
+					tank_super_heavy_main_armament
+					tank_flamethrower
 				}
 			}
 			special_type_slot_6 = special_type_slot_5
@@ -991,6 +1006,11 @@ equipments = {
 					tank_suspension_type
 					tank_engine_type
 					tank_armor_type
+					tank_small_main_armament
+					tank_medium_main_armament
+					tank_heavy_main_armament
+					tank_super_heavy_main_armament
+					tank_flamethrower
 				}
 			}
 			special_type_slot_6 = special_type_slot_5
@@ -1209,6 +1229,11 @@ equipments = {
 					tank_suspension_type
 					tank_engine_type
 					tank_armor_type
+					tank_small_main_armament
+					tank_medium_main_armament
+					tank_heavy_main_armament
+					tank_super_heavy_main_armament
+					tank_flamethrower
 				}
 			}
 			special_type_slot_6 = special_type_slot_5
@@ -1417,6 +1442,11 @@ equipments = {
 					tank_suspension_type
 					tank_engine_type
 					tank_armor_type
+					tank_small_main_armament
+					tank_medium_main_armament
+					tank_heavy_main_armament
+					tank_super_heavy_main_armament
+					tank_flamethrower
 				}
 			}
 			special_type_slot_6 = special_type_slot_5
@@ -1610,9 +1640,16 @@ equipments = {
 					lc_external_features
 					lc_structural_features
 					tank_special_module
+					tank_radio_module
+					tank_secondary_turret
 					tank_engine_type
 					tank_armor_type
 					tank_suspension_type
+					tank_small_main_armament
+					tank_medium_main_armament
+					tank_heavy_main_armament
+					tank_super_heavy_main_armament
+					tank_flamethrower
 				}
 			}
 			lc_special_features_slot_5 = lc_special_features_slot_4

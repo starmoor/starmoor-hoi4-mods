@@ -91,6 +91,10 @@ equipments = {
 					nav_bomber_weapon
 					# 神风特攻机武器
 					kamikaze_bomber_weapon
+					# 战术轰炸武器
+					tac_weapon
+					# 战略轰炸武器
+					strat_weapon
 					# 侦察设备
 					recon_camera
 					# 布雷
@@ -1102,6 +1106,10 @@ equipments = {
 					nav_bomber_weapon
 					# 神风特攻机武器
 					kamikaze_bomber_weapon
+					# 战术轰炸武器
+					tac_weapon
+					# 战略轰炸武器
+					strat_weapon
 					# 侦察设备
 					recon_camera
 					# 布雷
@@ -1936,6 +1944,10 @@ equipments = {
 					nav_bomber_weapon
 					# 神风特攻机武器
 					kamikaze_bomber_weapon
+					# 战术轰炸武器
+					tac_weapon
+					# 战略轰炸武器
+					strat_weapon
 					# 侦察设备
 					recon_camera
 					# 布雷
@@ -2992,6 +3004,10 @@ equipments = {
 					nav_bomber_weapon
 					# 神风特攻机武器
 					kamikaze_bomber_weapon
+					# 战术轰炸武器
+					tac_weapon
+					# 战略轰炸武器
+					strat_weapon
 					# 侦察设备
 					recon_camera
 					# 布雷

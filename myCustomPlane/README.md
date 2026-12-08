@@ -114,7 +114,7 @@ AI 只会使用预设模板，可以通过控制台`tag`验证这一事实。
 
 #### 没有战略和战术武器吗？
 
-一开始我忽视了，后来发现有更好的替代就没再添加，如果很多人需要会加上。
+现已在所有新增万能槽中加入战略武器（`strat_weapon`）与战术武器（`tac_weapon`）。
 
 #### 可以为 xx 模组适配吗？
 
@@ -151,7 +151,7 @@ The "cost" is tied to the game’s original design and AI, and it is part of the
 
 #### Are there no strategic or tactical weapons?
 
-I initially overlooked this, and later I found there were better alternatives, so I didn’t add them. If there is significant demand from many people, I will include them.
+Strategic weapons (`strat_weapon`) and tactical weapons (`tac_weapon`) have now been added to all newly added universal slots.
 
 #### Can this mod be adapted for xx mod?
 
@@ -189,7 +189,7 @@ Since each file involved covers a wide area, adapting for other mods would requi
 
 #### Нет стратегического и тактического оружия?
 
-Изначально я это упустил, а позже обнаружил, что есть лучшие альтернативы, поэтому не добавлял их. Если многие люди будут нуждаться в этом, я их включу.
+Стратегическое (`strat_weapon`) и тактическое (`tac_weapon`) оружие теперь добавлено во все новые универсальные слоты.
 
 #### Можно ли адаптировать этот мод для xx мода?
 
