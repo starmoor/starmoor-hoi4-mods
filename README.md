@@ -1,4 +1,4 @@
-# HOI4 Unlock Designer Slots
+# Starmoor HOI4 Mods
 
 [English](#english)
 
