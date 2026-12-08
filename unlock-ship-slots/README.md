@@ -1,141 +1,176 @@
+# Unlock ship slots
 
-# 开发指南
+[English](#english) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) · [返回合集主页](../README.md)
 
-## 规则
+扩展《钢铁雄心 IV》舰船设计器槽位与模块上限的独立 Mod，当前适配版本 `1.20.*`。
 
-1. 图方便只修改第一个 `ship_hull_x` ，其余为继承
-2. 下层 slot 命名为 `fixed_ship_slot_x` ，`x` 从 1 开始，上限无所谓，因为`x`比槽位多也不会显示。潜艇和驱逐舰的最下层槽位会少，因此它们的 `x` 的上限要大于 7。
-3. 上层 slot 命名为 `mid_x_custom_slot` ，由于现有槽位的 `x` 最大为 3（根据本地化文件可知，现存中段自选装备数量最大为 3），`x` 应从 4 开始。
-4. 之所以 slot 命名要以 `mid`、`fixed` 开头，是通过实验发现游戏可能是按照开头的这段来排序。
-5. 控制台命令[`updateequipments`]( https://hoi4.paradoxwikis.com/Troubleshooting )可以在不重启游戏的情况下重新加载 mod。
+## 功能介绍
 
+- 上下两栏共至少增加 14 个槽位（下层扩展至 14 槽、上层扩展至 17 槽），*不影响原有槽位及可选项*。
+- 调整主力舰标志图标位置，避免与扩展槽位重叠。
+- 雷达、装甲等部件数量上限提升至原版的 10 倍。
+- 潜艇新增槽位可搭载深水炸弹、舰炮、防空炮与潜艇航母机库，单艘潜艇即可兼顾反潜、水面打击与制空任务。
+- 冰航母原引擎槽位支持航母核动力引擎。
+- 内置简体中文、英文、俄文三语新增槽位本地化。
 
-
-### 流程
-
-1. 将 mod 文件改名（比如去掉后缀 txt，没后缀不会作为 mod 加载；改名来加以区分）。
-2. 将游戏源文件复制过来，将在该文件基础上修改。
-3. 两个文件 diff 比对来找到要修改的位置。
-4. 理解并修改。
-5. 修改完成后删掉源 mod 文件（去掉后缀的那个
-6. 开始 debug。启动参数加上`-debug`，编辑器打开'~/Documents/Paradox\ Interactive/Hearts\ of\ Iron\ IV/logs/error.log'. 走一遍流程确保没有错误。
-7. **equipment 用同名覆盖、GUI 用 `_override` 后缀**：
-   - `common/units/equipment/*.txt`（机型定义）用**与原版同名**（如 `ship_hull_cruiser.txt`）做文件级覆盖。**不要**加 `_override` 后缀——HOI4 会把不同名的 equipment 文件与原版**合并**，导致 `module_count_limit` 重复报 `"A limit for module X already exists"`、且 mod 的数量上限被原版覆盖而失效。
-   - `interface/*.gui`（设计器界面）相反，**必须**用 `_override` 后缀（HOI4 GUI 的窗口级覆盖机制）。
-   - 代价：equipment 同名覆盖不兼容其他改同文件的 mod（后者赢者通吃）；但 equipment 是整体定义、本就难与同类 mod 共存。
-
-### 具体改动
-
-#### 巡洋舰、驱逐舰、战列舰新增槽位中的可选项
-
-```
-# 中型炮组（非主力）
-ship_light_medium_battery
-# 重型炮组
-ship_heavy_battery
-# 超重型炮组
-ship_super_heavy_battery
-# 防空炮
-ship_anti_air
-# 火控系统
-ship_fire_control_system
-# 雷达
-ship_radar
-# 航空母舰引擎 最大 +60% +25%
-carrier_ship_engine
-# 航空母舰核能引擎
-carrier_ship_nuclear_engine
-# 重型装甲方案
-ship_heavy_armor
-# 反潜装备
-ship_depth_charge
-# 水雷（布雷）
-ship_mine_layer
-# 水雷（扫雷）
-ship_mine_warfare
-# 鱼雷发射器
-ship_torpedo
-# 飞机设施
-ship_airplane_launcher
-# 油箱
-ship_extra_fuel_tank
-```
-
-其中驱逐舰没有重型炮组，驱逐舰+主力舰或者潜艇+主力舰的组合非法。
-
-
-#### 潜艇
-
-在常规舰艇的基础上增加了：
-
-```
-# 鱼雷舱
-ship_torpedo_sub
-# 甲板炮
-ship_light_battery_sub
-# 通气管
-ship_sub_snorkel
-# 涂层
-ship_sub_coating
-# 导弹发射器
-ship_rocket
-# 核导弹发射器
-ship_nuclear_rocket
-# 潜水航母机库（1.17 新增）
-ship_submarine_deck_space
-
-```
-
-> 注：潜艇的水雷设备使用水面舰艇版本（`ship_mine_layer` 布雷 + `ship_mine_warfare` 扫雷），而非潜艇专用布雷模块 `ship_mine_layer_sub`，以便布雷与扫雷在设计师中归入同一分组。
-
-#### 航母新增槽位中的可选项
-
-在常规舰艇的基础上增加了：
-
-```
-# 机库
-ship_deck_space
-# 机库(冰航母)
-big_ship_deck_space
-```
-
-冰航母原引擎槽位增加航母核动力引擎。
-
-# Mod 介绍
-
-## 解锁舰艇设计槽
-
-修改了舰船设计器的槽位。
-
-- 上下两栏共至少增加了 14 个槽位，*不会影响原有槽位和其中的可选项*。
-- 调整主力舰标志图标位置
-- 雷达、装甲等数量十倍上限。
-
-值得注意的是，现在的潜艇可以搭载深水炸弹、舰炮、防空炮、潜艇航母机库，也就是说，单独的潜艇可以执行反潜、打击舰队、制空等任务。
-
-### 涉及修改的文件：
+## 涉及文件
 
 - `common/units/equipment/ship_hull_carrier.txt`
 - `common/units/equipment/ship_hull_cruiser.txt`
 - `common/units/equipment/ship_hull_heavy.txt`
 - `common/units/equipment/ship_hull_light.txt`
 - `common/units/equipment/ship_hull_submarine.txt`
-- `interface/equipmentdesignerview.gui`
+- `interface/equipmentdesignerview_override.gui`
+- `localisation/{simp_chinese,english,russian}/my_custom_ship_slots_l_*.yml`
 
-### Q&A
+## Q&A
 
-#### 虽然有槽位但是上锁了无法选择
+### 虽然有槽位但是上锁了无法选择
 
-存在 mod 冲突，检查其他哪些 mod 修改了`ship_hull_x.txt`，结合 `README.md` 中的指南手动解决冲突。
+存在 Mod 冲突。请检查其他哪些 Mod 修改了 `ship_hull_*.txt`，先尝试在启动器播放集中将本 Mod 放到更靠后的加载顺序；若仍冲突，可参考下方 [自行适配与开发指南](#自行适配与开发指南) 手动合并。
 
-#### AI 会使用这些槽位吗？
+### AI 会使用这些槽位吗？
 
-AI 只会使用预设模板，可以通过控制台`tag`验证这一事实。
+不会。AI 只会使用预设模板，可以通过控制台 `tag` 切换国家验证。
 
-#### 可以为适配 xx 模组吗？
+### 可以为其他大型 Mod 做适配吗？
 
-由于涉及到的每个文件覆盖面积很广，如果适配 mod 每次更新时工作量会非常大。所以不考虑适配各种 mod。如果您有兴趣，可以参考 mod 文件中的指南自行适配。不过您可以尝试调整本 mod 排序使其覆盖其他mod 相关内容，尝试是否正常运行。
+由于 HOI4 的 `common/units/equipment/*.txt` 不支持局部合并，每个适配补丁都必须跟随目标 Mod 的每次更新同步维护，工作量过大，因此不计划维护各大型 Mod 的官方适配补丁。欢迎参考下方指南自行合并。
 
-### 开源与反馈
+## 自行适配与开发指南
 
-本 Mod 已在 GitHub 开源，源码、手动安装包、更新记录与问题反馈请访问：[starmoor-hoi4-mods](https://github.com/starmoor/starmoor-hoi4-mods)。如果觉得好用，欢迎点个 Star。
+### 核心规则
+
+1. **同名覆盖装备文件，`_override` 覆盖界面文件**：
+   - `common/units/equipment/*.txt` 必须与原版同名做整文件覆盖，**不要**加 `_override` 后缀；否则 HOI4 会将新文件与原版合并，导致 `module_count_limit` 重复报错并被原版上限覆盖。
+   - `interface/*.gui` 相反，必须使用 `_override` 后缀，以窗口级方式覆盖原版设计器界面。
+2. **槽位命名与排序**：
+   - 仅在各船体首级定义（如 `ship_hull_heavy`）中修改槽位，后续型号通过继承生效。
+   - 下层槽位命名为 `fixed_ship_slot_x`（`x` 从 1 开始，超出界面显示数量的部分会自动隐藏；驱逐舰与潜艇原生下层槽位较少，`x` 上限需大于 7）。
+   - 上层槽位命名为 `mid_x_custom_slot`（原版中段槽位最大到 3，因此 `x` 从 4 开始）。
+   - 命名需以 `fixed` / `mid` 开头，游戏会据此对设计器槽位排序。
+3. **热重载与调试**：
+   - 启动参数加上 `-debug`，修改后查看 HOI4 日志目录中的 `logs/error.log`，确保无新增报错。
+   - 游戏中可通过控制台命令 [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) 在不重启的情况下重载装备定义。
+
+### 手动合并 / 版本升级流程
+
+1. 将当前 Mod 中需要合并的 `ship_hull_*.txt` 临时改名备份（例如去掉 `.txt` 后缀，避免被游戏加载）。
+2. 将新版游戏或目标 Mod 的同名 `ship_hull_*.txt` 复制到 `common/units/equipment/`。
+3. 用 Diff 工具比对备份文件与新文件，将新增槽位和 10 倍 `module_count_limit` 合并进新文件。
+4. 删除临时备份文件，使用 `-debug` 启动游戏并打开舰船设计器验证无报错。
+
+各船体新增槽位允许的模块类别清单见文末 [新增槽位模块类别参考](#新增槽位模块类别参考--module-categories-reference)。
+
+---
+
+# English
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) · [Back to Collection](../README.md)
+
+A standalone *Hearts of Iron IV* mod that expands ship designer module slots and limits. Supported game version: `1.20.*`.
+
+## Features
+
+- Adds at least 14 extra slots across the top and bottom rows (14 bottom slots, 17 top slots total) *without altering existing slots or their available options*.
+- Adjusts the capital ship badge position so it does not overlap with the expanded slots.
+- Increases module count limits (radar, armor, etc.) to 10× vanilla.
+- Submarines can mount depth charges, naval guns, anti-air, and submarine carrier hangars in the new slots, allowing a single submarine to cover ASW, surface combat, and air cover.
+- Adds carrier nuclear engine support to the original engine slot of the Ice Carrier.
+- Includes Simplified Chinese, English, and Russian localisation for the added slots.
+
+## Modified & Added Files
+
+- `common/units/equipment/ship_hull_carrier.txt`
+- `common/units/equipment/ship_hull_cruiser.txt`
+- `common/units/equipment/ship_hull_heavy.txt`
+- `common/units/equipment/ship_hull_light.txt`
+- `common/units/equipment/ship_hull_submarine.txt`
+- `interface/equipmentdesignerview_override.gui`
+- `localisation/{simp_chinese,english,russian}/my_custom_ship_slots_l_*.yml`
+
+## FAQ
+
+### Slots appear in the designer, but they are locked
+
+This indicates a mod conflict. Check which other mod edits `ship_hull_*.txt`, try placing this mod lower in your launcher load order, or merge the files manually using the [Manual Adaptation & Development Guide](#manual-adaptation--development-guide) below.
+
+### Does the AI use the extra slots?
+
+No. The AI only builds from preset templates, which you can verify using the `tag` console command.
+
+### Will you make compatibility patches for overhaul mods?
+
+HOI4 does not support partial merging for `common/units/equipment/*.txt`, so maintaining separate compatibility patches across every target mod update is not sustainable. You are welcome to merge them yourself using the guide below.
+
+## Manual Adaptation & Development Guide
+
+### Core Rules
+
+1. **Same-name override for equipment, `_override` suffix for GUI**:
+   - `common/units/equipment/*.txt` must keep the exact vanilla filename for file-level replacement. Do **not** add `_override`, or HOI4 will merge both files and throw duplicate `module_count_limit` errors while reverting the limits.
+   - `interface/*.gui` must use the `_override` suffix for window-level GUI replacement.
+2. **Slot naming & inheritance**:
+   - Edit only the base archetype of each hull (`ship_hull_*`); higher tiers inherit from it.
+   - Bottom-row slots use `fixed_ship_slot_x` (starting at `1`; excess indices stay hidden; destroyers and submarines need `x > 7`).
+   - Top-row slots use `mid_x_custom_slot` (starting at `4`, since vanilla mid slots go up to `3`).
+   - Keep the `fixed` / `mid` prefixes so the designer sorts slots correctly.
+3. **Reloading & debugging**:
+   - Launch with `-debug` and inspect `logs/error.log` in your HOI4 user directory to verify zero new errors.
+   - Use the [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) console command to reload equipment definitions without restarting.
+
+### Manual Merge / Update Workflow
+
+1. Temporarily rename the existing `ship_hull_*.txt` in this mod (for example, remove the `.txt` extension so the game ignores it).
+2. Copy the target mod's or updated vanilla `ship_hull_*.txt` into `common/units/equipment/`.
+3. Diff the backup against the new file and port over the added `module_slots` and 10× `module_count_limit` entries.
+4. Delete the temporary backup, launch with `-debug`, and verify the ship designer in-game.
+
+See [Module Categories Reference](#新增槽位模块类别参考--module-categories-reference) below for the full list of allowed module categories per hull.
+
+---
+
+## 新增槽位模块类别参考 / Module Categories Reference
+
+### 巡洋舰、驱逐舰、战列舰 / Cruisers, Destroyers & Battleships
+
+```text
+ship_light_medium_battery   # 中型炮组（非主力）/ Light-medium battery
+ship_heavy_battery          # 重型炮组（驱逐舰除外）/ Heavy battery (excluded on destroyers)
+ship_super_heavy_battery    # 超重型炮组 / Super heavy battery
+ship_anti_air               # 防空炮 / Anti-air
+ship_fire_control_system    # 火控系统 / Fire control system
+ship_radar                  # 雷达 / Radar
+carrier_ship_engine         # 航母引擎 / Carrier engine
+carrier_ship_nuclear_engine # 航母核能引擎 / Carrier nuclear engine
+ship_heavy_armor            # 重型装甲 / Heavy armor
+ship_depth_charge           # 反潜装备 / Depth charge
+ship_mine_layer             # 布雷 / Mine layer
+ship_mine_warfare           # 扫雷 / Mine warfare
+ship_torpedo                # 鱼雷发射器 / Torpedo
+ship_airplane_launcher      # 飞机弹射设施 / Airplane launcher
+ship_extra_fuel_tank        # 额外油箱 / Extra fuel tank
+```
+
+> 驱逐舰不包含 `ship_heavy_battery`（驱逐舰/潜艇与主力舰炮组组合在引擎中为非法组合）。
+
+### 潜艇额外包含 / Submarines (Additional)
+
+```text
+ship_torpedo_sub            # 潜艇鱼雷舱 / Submarine torpedo
+ship_light_battery_sub      # 潜艇甲板炮 / Submarine deck gun
+ship_sub_snorkel            # 通气管 / Snorkel
+ship_sub_coating            # 消声涂层 / Anechoic coating
+ship_rocket                 # 导弹发射器 / Missile launcher
+ship_nuclear_rocket         # 核导弹发射器 / Nuclear missile launcher
+ship_submarine_deck_space   # 潜水航母机库 / Submarine carrier hangar
+```
+
+> 潜艇水雷使用水面舰艇版本 `ship_mine_layer` 与 `ship_mine_warfare`（而非 `ship_mine_layer_sub`），以便在设计器中归入同一分组。
+
+### 航母额外包含 / Carriers (Additional)
+
+```text
+ship_deck_space             # 机库 / Hangar deck space
+big_ship_deck_space         # 冰航母机库 / Ice carrier deck space
+```

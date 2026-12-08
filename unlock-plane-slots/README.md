@@ -1,208 +1,171 @@
-## 开发指南
+# Unlock plane slots
 
-1. 控制台命令[`updateequipments`]( https://hoi4.paradoxwikis.com/Troubleshooting )可以在不重启游戏的情况下重新加载 mod。
+[English](#english) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) · [返回合集主页](../README.md)
 
-2. 根据本地化文件可知, 游戏现存副武器`fixed_auxiliary_weapon_slot`最大数量为 4，故从 5 开始添加；而特殊功能`special_type_slot_x`从 7 开始添加
+扩展《钢铁雄心 IV》飞机设计器槽位与模块上限的独立 Mod，当前适配版本 `1.20.*`。
 
-3. 为了未来方便对比升级，都是复制粘贴的冗余，没有直接 inherit
+## 功能介绍
 
-### 流程
+- 上下两栏共至少增加 14 个槽位，*不影响原有槽位及可选项*。
+- 所有新增槽位均为万能槽位，涵盖全部武器（含战术武器 `tac_weapon` 与战略武器 `strat_weapon`）、引擎与特殊功能模块，由制造成本自然限制配装。
+- 各类模块数量上限提升至原版的 10 倍。
+- 内置简体中文、英文、俄文三语新增槽位本地化。
 
-1. 将 mod 文件改名（比如去掉后缀 txt，没后缀不会作为 mod 加载；改名来加以区分）。
-2. 将游戏源文件复制过来，将在该文件基础上修改。
-3. 两个文件 diff 比对来找到要修改的位置。
-4. 理解并修改。
-5. 修改完成后删掉源 mod 文件（去掉后缀的那个
-6. 开始 debug。启动参数加上`-debug`，编辑器打开'~/Documents/Paradox\ Interactive/Hearts\ of\ Iron\ IV/logs/error.log'. 走一遍流程确保没有错误。
-7. **equipment 用同名覆盖、GUI 用 `_override` 后缀**：
-   - `common/units/equipment/*.txt`（机型定义）用**与原版同名**（如 `plane_airframes.txt`）做文件级覆盖。**不要**加 `_override` 后缀——HOI4 会把不同名的 equipment 文件与原版**合并**，导致 `module_count_limit` 重复报 `"A limit for module X already exists"`、且 mod 的数量上限被原版覆盖而失效。
-   - `interface/*.gui`（设计器界面）相反，**必须**用 `_override` 后缀（HOI4 GUI 的窗口级覆盖机制）。
-   - 代价：equipment 同名覆盖不兼容其他改同文件的 mod（后者赢者通吃）；但 equipment 是整体定义、本就难与同类 mod 共存。
+## 涉及文件
 
+- `common/units/equipment/plane_airframes.txt`
+- `interface/plane_designer_view_override.gui`
+- `localisation/{simp_chinese,english,russian}/my_custom_plane_slots_l_*.yml`
 
+## Q&A
 
-### 全部模块
+### 虽然有槽位但是上锁了无法选择
 
-```
-# 战斗机武器
+存在 Mod 冲突。请检查其他哪些 Mod 修改了 `plane_airframes.txt`，先尝试在启动器播放集中将本 Mod 放到更靠后的加载顺序；若仍冲突，可参考下方 [自行适配与开发指南](#自行适配与开发指南) 手动合并。
+
+### AI 会使用这些槽位吗？
+
+不会。AI 只会使用预设模板，可以通过控制台 `tag` 切换国家验证。
+
+### 可以调整制造成本吗？
+
+成本直接关联原版设计和 AI 平衡，本 Mod 不修改制造成本。
+
+### 支持战略和战术武器吗？
+
+支持。现已在所有新增万能槽中加入战略武器 `strat_weapon` 与战术武器 `tac_weapon`。
+
+### 可以为其他大型 Mod 做适配吗？
+
+由于 HOI4 的 `common/units/equipment/*.txt` 不支持局部合并，每个适配补丁都必须跟随目标 Mod 的每次更新同步维护，工作量过大，因此不计划维护各大型 Mod 的官方适配补丁。欢迎参考下方指南自行合并。
+
+## 自行适配与开发指南
+
+### 核心规则
+
+1. **同名覆盖装备文件，`_override` 覆盖界面文件**：
+   - `common/units/equipment/plane_airframes.txt` 必须与原版同名做整文件覆盖，**不要**加 `_override` 后缀；否则 HOI4 会将新文件与原版合并，导致 `module_count_limit` 重复报错并被原版上限覆盖。
+   - `interface/plane_designer_view_override.gui` 相反，必须使用 `_override` 后缀，以窗口级方式覆盖原版设计器界面。
+2. **槽位编号与结构**：
+   - 原版副武器槽位 `fixed_auxiliary_weapon_slot_*` 最大到 4，新增副武器槽从 5 开始编号。
+   - 新增特殊功能槽 `special_type_slot_*` 从 7 开始编号。
+   - 为方便版本升级时做 Diff 比对，各机型直接展开槽位定义，未采用隐式继承。
+3. **热重载与调试**：
+   - 启动参数加上 `-debug`，修改后查看 HOI4 日志目录中的 `logs/error.log`，确保无新增报错。
+   - 游戏中可通过控制台命令 [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) 在不重启的情况下重载装备定义。
+
+### 手动合并 / 版本升级流程
+
+1. 将当前 Mod 的 `plane_airframes.txt` 临时改名备份（例如去掉 `.txt` 后缀，避免被游戏加载）。
+2. 将新版游戏或目标 Mod 的 `plane_airframes.txt` 复制到 `common/units/equipment/`。
+3. 用 Diff 工具比对备份文件与新文件，将新增万能槽位和 10 倍 `module_count_limit` 合并进新文件。
+4. 删除临时备份文件，使用 `-debug` 启动游戏并打开飞机设计器验证无报错。
+
+万能槽位允许的完整模块类别清单见文末 [万能槽位模块类别参考](#万能槽位模块类别参考--universal-slot-module-categories)。
+
+---
+
+# English
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) · [Back to Collection](../README.md)
+
+A standalone *Hearts of Iron IV* mod that expands plane designer module slots and limits. Supported game version: `1.20.*`.
+
+## Features
+
+- Adds at least 14 extra slots across the upper and lower panels *without altering existing slots or their available options*.
+- All newly added slots are universal slots covering weapons (including tactical weapons `tac_weapon` and strategic weapons `strat_weapon`), engines, and special modules, leaving manufacturing cost as the natural limiter.
+- Increases module count limits to 10× vanilla.
+- Includes Simplified Chinese, English, and Russian localisation for the added slots.
+
+## Modified & Added Files
+
+- `common/units/equipment/plane_airframes.txt`
+- `interface/plane_designer_view_override.gui`
+- `localisation/{simp_chinese,english,russian}/my_custom_plane_slots_l_*.yml`
+
+## FAQ
+
+### Slots appear in the designer, but they are locked
+
+This indicates a mod conflict. Check which other mod edits `plane_airframes.txt`, try placing this mod lower in your launcher load order, or merge the files manually using the [Manual Adaptation & Development Guide](#manual-adaptation--development-guide) below.
+
+### Does the AI use the extra slots?
+
+No. The AI only builds from preset templates, which you can verify using the `tag` console command.
+
+### Can manufacturing costs be reduced?
+
+Manufacturing costs are tied to vanilla balance and AI behavior, so this mod intentionally leaves costs unchanged.
+
+### Are strategic and tactical weapons supported?
+
+Yes. Both `strat_weapon` and `tac_weapon` are included in all newly added universal slots.
+
+### Will you make compatibility patches for overhaul mods?
+
+HOI4 does not support partial merging for `common/units/equipment/*.txt`, so maintaining separate compatibility patches across every target mod update is not sustainable. You are welcome to merge them yourself using the guide below.
+
+## Manual Adaptation & Development Guide
+
+### Core Rules
+
+1. **Same-name override for equipment, `_override` suffix for GUI**:
+   - `common/units/equipment/plane_airframes.txt` must keep the exact vanilla filename for file-level replacement. Do **not** add `_override`, or HOI4 will merge both files and throw duplicate `module_count_limit` errors while reverting the limits.
+   - `interface/plane_designer_view_override.gui` must use the `_override` suffix for window-level GUI replacement.
+2. **Slot numbering & layout**:
+   - Vanilla auxiliary weapon slots (`fixed_auxiliary_weapon_slot_*`) go up to 4; added auxiliary slots start at 5.
+   - Added special slots (`special_type_slot_*`) start at 7.
+   - Airframe slot blocks are written out explicitly rather than inherited to keep diffs clear across game updates.
+3. **Reloading & debugging**:
+   - Launch with `-debug` and inspect `logs/error.log` in your HOI4 user directory to verify zero new errors.
+   - Use the [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) console command to reload equipment definitions without restarting.
+
+### Manual Merge / Update Workflow
+
+1. Temporarily rename the existing `plane_airframes.txt` in this mod (for example, remove the `.txt` extension so the game ignores it).
+2. Copy the target mod's or updated vanilla `plane_airframes.txt` into `common/units/equipment/`.
+3. Diff the backup against the new file and port over the added universal `module_slots` and 10× `module_count_limit` entries.
+4. Delete the temporary backup, launch with `-debug`, and verify the plane designer in-game.
+
+See [Universal Slot Module Categories](#万能槽位模块类别参考--universal-slot-module-categories) below for the full list of allowed module categories.
+
+---
+
+## 万能槽位模块类别参考 / Universal Slot Module Categories
+
+```text
+# 武器与任务设备 / Weapons & Mission Equipment
 fighter_weapon
-# 近距支援机武器
 cas_weapon
-# 海军轰炸机武器
 nav_bomber_weapon
-# 神风特攻机武器
 kamikaze_bomber_weapon
-# 战术轰炸武器
 tac_weapon
-# 战略轰炸武器
 strat_weapon
-# 侦察设备
 recon_camera
-# 布雷
 mine_warfare_offense
-# 扫雷
 mine_warfare_defense
 
-# 单引擎
+# 引擎 / Engines
 plane_engine_type
-# 双引擎
 twin_plane_engine_type
-# 三引擎
 medium_plane_engine_type
-# 四引擎
 quad_large_plane_engine_type
-# 单喷气式引擎
 plane_jet_engine_type
-# 双喷气式引擎
 twin_plane_jet_engine_type
-# 三喷气式引擎
 medium_plane_jet_engine_type
-# 四喷气式引擎
 quad_large_plane_jet_engine_type
-# 六喷气式引擎
 large_plane_jet_engine_type
-# 火箭引擎
 plane_rocket_engine_type
-# 特殊模块(小型) 
+
+# 特殊模块 / Special Modules
 plane_special_module_small
-# 特殊模块（中型）
 plane_special_module_medium
-# 特殊模块（大型）
 plane_special_module_large
-# 轰炸机瞄准具
 plane_special_module_bomb_sights
-# 无线电导航
 plane_special_module_radio_navigation
-# 空地雷达
 plane_special_module_air_ground_radar
-# 空空雷达
 plane_special_module_air_air_radar
-# 防御炮塔
 plane_special_module_defense_turret
-# 防御炮塔x2
 plane_special_module_defense_turret_x2
 ```
-
-## 解锁战机设计槽
-
-修改了飞机设计器
-
-- 上下两栏共至少增加了 14 个槽位，*不会影响原有槽位和其中的可选项*
-- 模块数量十倍上限
-
-我太懒，因此所有新增槽位都为万能槽位，可选的都有了，就由制造成本去限制吧。
-
-
-### 修改涉及文件：
-
-- `common/units/equipment/plane_airframes.txt`
-- `interface/plane_designer_view.gui`
-
-### Q&A
-
-#### 虽然有槽位但是上锁了无法选择
-
-存在 mod 冲突，检查其他哪些 mod 修改了`plane_airframes.txt`，结合 `README.md` 中的开发指南手动解决冲突。
-
-#### AI 会使用这些槽位吗？
-
-AI 只会使用预设模板，可以通过控制台`tag`验证这一事实。
-
-#### 可以调整成本吗？
-
-“成本”涉及到游戏原有的设计和 AI，是平衡的一部分，原谅我仍然保持对平衡的执念，我不太想在这个 mod 里改变这个。如果很多人需要会新建一个 mod。
-
-#### 没有战略和战术武器吗？
-
-现已在所有新增万能槽中加入战略武器（`strat_weapon`）与战术武器（`tac_weapon`）。
-
-#### 可以为 xx 模组适配吗？
-
-由于涉及到的每个文件覆盖面积很广，如果适配 mod 每次更新时工作量会非常大。所以不考虑适配各种 mod。如果您有兴趣，可以参考 mod 文件中的指南自行适配。不过您可以尝试调整本 mod 排序使其覆盖其他mod 相关内容，尝试是否正常运行。
-
-
-### 开源与反馈
-
-本 Mod 已在 GitHub 开源，源码、手动安装包、更新记录与问题反馈请访问：[starmoor-hoi4-mods](https://github.com/starmoor/starmoor-hoi4-mods)。如果觉得好用，欢迎点个 Star。
-
-## Unlock plane slots 
-
-Modified the  Plane Designer  
-- Added at least 14 additional slots in total across the upper and lower panels; *existing slots and their available options will not be affected*  
-- Increased the maximum limit of modules by ten times  
-
-I'm too lazy, so all newly added slots are universal slots. All available options are included, and the manufacturing cost will serve as the limiting factor instead.  
-
-
-### Modified Files
-
-- `common/units/equipment/plane_airframes.txt`  
-- `interface/plane_designer_view.gui`  
-
-### Q&A
-
-#### Slots exist but are locked and unavailable for selection
-
-This is caused by a mod conflict. Check which other mods have modified `plane_airframes.txt`, and manually resolve the conflict by referring to the development guidelines in `README.md`.  
-
-#### Does the AI use the plane slots or do they just use preexisting designs?
-
-AI only uses preset templates, and this fact can be verified via the `tag` command in the console.
-
-#### Can the cost be adjusted?
-
-The "cost" is tied to the game’s original design and AI, and it is part of the balance. I apologize, but I still hold a firm commitment to maintaining this balance, so I am reluctant to change this aspect in this mod. If there is significant demand for such an adjustment, I will create a new mod specifically for it.
-
-#### Are there no strategic or tactical weapons?
-
-Strategic weapons (`strat_weapon`) and tactical weapons (`tac_weapon`) have now been added to all newly added universal slots.
-
-#### Can this mod be adapted for xx mod?
-
-Since each file involved covers a wide area, adapting for other mods would require significant work with each update. Therefore, we do not plan to adapt for various mods. If you are interested, you can refer to the guidelines in the mod files to adapt it yourself. However, you can try adjusting the load order of this mod to override other mod-related content and see if it works properly.
-
-
-### Source Code & Feedback
-
-This mod is open source on GitHub. Source code, manual release downloads, and issue tracking are available at [starmoor-hoi4-mods](https://github.com/starmoor/starmoor-hoi4-mods). Stars are always appreciated!
-
-## Разблокировка слотов самолетов
-
-Изменен конструктор самолетов
-
-- Добавлено не менее 14 дополнительных слотов в верхней и нижней панелях; *существующие слоты и их доступные опции не будут затронуты*
-- Увеличен максимальный лимит модулей в десять раз
-
-Я слишком ленив, поэтому все новые слоты являются универсальными. Все доступные опции включены, а ограничивающим фактором будет стоимость производства.
-
-
-### Измененные файлы
-
-- `common/units/equipment/plane_airframes.txt`
-- `interface/plane_designer_view.gui`
-
-### Вопросы и ответы
-
-#### Слоты существуют, но заблокированы и недоступны для выбора
-
-Это вызвано конфликтом модов. Проверьте, какие другие моды изменили `plane_airframes.txt`, и вручную разрешите конфликт, обратившись к руководству по разработке в `README.md`.
-
-#### Использует ли ИИ эти слоты или он использует только готовые шаблоны?
-
-ИИ использует только предустановленные шаблоны, и этот факт можно проверить с помощью команды `tag` в консоли.
-
-#### Можно ли настроить стоимость?
-
-"Стоимость" связана с оригинальным дизайном игры и ИИ и является частью баланса. Я извиняюсь, но я по-прежнему привержен сохранению этого баланса, поэтому не хочу менять этот аспект в этом моде. Если будет значительный спрос на такую настройку, я создам отдельный мод специально для этого.
-
-#### Нет стратегического и тактического оружия?
-
-Стратегическое (`strat_weapon`) и тактическое (`tac_weapon`) оружие теперь добавлено во все новые универсальные слоты.
-
-#### Можно ли адаптировать этот мод для xx мода?
-
-Поскольку каждый задействованный файл охватывает большую область, адаптация для других модов потребует значительной работы при каждом обновлении. Поэтому мы не планируем адаптировать для различных модов. Если вы заинтересованы, вы можете обратиться к руководству в файлах мода, чтобы адаптировать его самостоятельно. Однако вы можете попробовать изменить порядок загрузки этого мода, чтобы он переопределял содержимое других модов, и посмотреть, работает ли это правильно.
-
-### Исходный код и обратная связь
-
-Мод открыт на GitHub. Исходный код, архивы для ручной установки и сообщения об ошибках доступны в репозитории [starmoor-hoi4-mods](https://github.com/starmoor/starmoor-hoi4-mods). Будем рады вашей звезде на GitHub!

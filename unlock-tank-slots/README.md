@@ -1,126 +1,113 @@
-## 开发指南
+# Unlock tank slots
 
-### 流程
+[English](#english) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3573741950) · [返回合集主页](../README.md)
 
-1. 将 mod 文件改名（比如去掉后缀 txt，没后缀不会作为 mod 加载；改名来加以区分）。
-2. 将游戏源文件复制过来，将在该文件基础上修改。
-3. 两个文件 diff 比对来找到要修改的位置。
-4. 理解并修改。
-5. 修改完成后删掉源 mod 文件（去掉后缀的那个
-6. 开始 debug。启动参数加上`-debug`，编辑器打开'~/Documents/Paradox\ Interactive/Hearts\ of\ Iron\ IV/logs/error.log'. 走一遍流程确保没有错误。
-7. **equipment 用同名覆盖、GUI 用 `_override` 后缀**：
-   - `common/units/equipment/*.txt`（机型定义）用**与原版同名**（如 `tank_chassis.txt`）做文件级覆盖。**不要**加 `_override` 后缀——HOI4 会把不同名的 equipment 文件与原版**合并**，导致 `module_count_limit` 重复报 `"A limit for module X already exists"`、且 mod 的数量上限被原版覆盖而失效。
-   - `interface/*.gui`（设计器界面）相反，**必须**用 `_override` 后缀（HOI4 GUI 的窗口级覆盖机制）。
-   - 代价：equipment 同名覆盖不兼容其他改同文件的 mod（后者赢者通吃）；但 equipment 是整体定义、本就难与同类 mod 共存。
+扩展《钢铁雄心 IV》坦克设计器槽位与模块上限的独立 Mod，当前适配版本 `1.20.*`。
 
+## 功能介绍
 
-控制台命令[`updateequipments`]( https://hoi4.paradoxwikis.com/Troubleshooting )可以在不重启游戏的情况下重新加载 mod。
+- 坦克设计器新增 8 个特殊模块槽位，*不影响原有槽位*，保持单主炮设计。
+- 新增槽位的可选项与原有特殊模块槽位一致。
+- 各部件数量上限提升至原版的 10 倍。
+- 特殊项目“陆地巡洋舰”取消 5 工厂建造限制，且新增槽位为万能槽位。
+- 内置简体中文、英文、俄文三语新增槽位本地化。
 
-
-## 解锁坦克设计槽
-
-### 修改内容
-
-- 坦克设计页面增加 8 个槽位，不影响原有槽位，不修改原有槽位。
-- 每个槽位的可选项依照原有槽位复制而来
-- 每个部件数量的上限扩展为 10 倍
-
-针对特殊项目“陆地巡洋舰”:
-- 取消“陆地巡洋舰”的 5 工厂限制
-- “陆地巡洋舰”新增的槽位为万能槽位
-
-
-### 修改涉及文件：
+## 涉及文件
 
 - `common/units/equipment/tank_chassis.txt`
-- `interface/tank_designer_view.gui`
+- `interface/tank_designer_view_override.gui`
+- `localisation/{simp_chinese,english,russian}/my_custom_tank_slots_l_*.yml`
 
-### Q&A
+## Q&A
 
-#### 虽然有槽位但是上锁了无法选择
+### 虽然有槽位但是上锁了无法选择
 
-存在 mod 冲突，检查其他哪些 mod 修改了`tank_chassis.txt`，结合 `README.md` 中的开发指南手动解决冲突。
+存在 Mod 冲突。请检查其他哪些 Mod 修改了 `tank_chassis.txt`，先尝试在启动器播放集中将本 Mod 放到更靠后的加载顺序；若仍冲突，可参考下方 [自行适配与开发指南](#自行适配与开发指南) 手动合并。
 
-#### AI 会使用这些槽位吗？
+### AI 会使用这些槽位吗？
 
-AI 只会使用预设模板，可以通过控制台`tag`验证这一事实。
+不会。AI 只会使用预设模板，可以通过控制台 `tag` 切换国家验证。
 
-#### 可以为 xx 模组适配吗？
+### 可以为其他大型 Mod 做适配吗？
 
-由于涉及到的每个文件覆盖面积很广，如果适配 mod 每次更新时工作量会非常大。所以不考虑适配各种 mod。如果您有兴趣，可以参考 mod 文件中的指南自行适配。不过您可以尝试调整本 mod 排序使其覆盖其他mod 相关内容，尝试是否正常运行。
+由于 HOI4 的 `common/units/equipment/*.txt` 不支持局部合并，每个适配补丁都必须跟随目标 Mod 的每次更新同步维护，工作量过大，因此不计划维护各大型 Mod 的官方适配补丁。欢迎参考下方指南自行合并。
 
-### 致谢
+## 致谢
 
-@[W123]( https://steamcommunity.com/profiles/76561198981406887/myworkshopfiles/ )的[解锁坦克设计栏]( https://steamcommunity.com/sharedfiles/filedetails/?id=3162367304 )
+参考了 [@W123](https://steamcommunity.com/profiles/76561198981406887/myworkshopfiles/) 的 [解锁坦克设计栏](https://steamcommunity.com/sharedfiles/filedetails/?id=3162367304)。
 
-### 开源与反馈
+## 自行适配与开发指南
 
-本 Mod 已在 GitHub 开源，源码、手动安装包、更新记录与问题反馈请访问：[starmoor-hoi4-mods](https://github.com/starmoor/starmoor-hoi4-mods)。如果觉得好用，欢迎点个 Star。
+### 核心规则
 
-## Unlock tank slots
+1. **同名覆盖装备文件，`_override` 覆盖界面文件**：
+   - `common/units/equipment/tank_chassis.txt` 必须与原版同名做整文件覆盖，**不要**加 `_override` 后缀；否则 HOI4 会将新文件与原版合并，导致 `module_count_limit` 重复报错并被原版上限覆盖。
+   - `interface/tank_designer_view_override.gui` 相反，必须使用 `_override` 后缀，以窗口级方式覆盖原版设计器界面。
+2. **热重载与调试**：
+   - 启动参数加上 `-debug`，修改后查看 HOI4 日志目录中的 `logs/error.log`，确保无新增报错。
+   - 游戏中可通过控制台命令 [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) 在不重启的情况下重载装备定义。
 
-- Added 8 new slots to the tank designer. These additions do not affect or modify existing slots.
-- The options for each new slot are copied from the original slots.
-- The maximum count for each component has been increased by 10 times.
+### 手动合并 / 版本升级流程
 
-For the special project "Land Cruiser":
-  - Removed the 5-factory limit of "Land Cruiser"
-  - The newly added slots of "Land Cruiser" are universal slots
+1. 将当前 Mod 的 `tank_chassis.txt` 临时改名备份（例如去掉 `.txt` 后缀，避免被游戏加载）。
+2. 将新版游戏或目标 Mod 的 `tank_chassis.txt` 复制到 `common/units/equipment/`。
+3. 用 Diff 工具比对备份文件与新文件，将新增槽位、10 倍 `module_count_limit` 与陆地巡洋舰改动合并进新文件。
+4. 删除临时备份文件，使用 `-debug` 启动游戏并打开坦克设计器验证无报错。
 
-### Modified Files:
+---
 
-- `common/units/equipment/tank_chassis.txt`
-- `interface/tank_designer_view.gui`
+# English
 
-### Q&A
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3573741950) · [Back to Collection](../README.md)
 
-#### Slots exist but are locked and cannot be selected
+A standalone *Hearts of Iron IV* mod that expands tank designer module slots and limits. Supported game version: `1.20.*`.
 
-There is a mod conflict. Check which other mods have modified `tank_chassis.txt` and manually resolve the conflict using the guidelines in the `README.md`.
+## Features
 
-#### Does the AI use the tank slots or does it just use preexisting designs?
+- Adds 8 extra special module slots to the tank designer *without altering existing slots*, keeping a single main gun layout.
+- Each added slot mirrors the allowed options of the original special module slots.
+- Increases module count limits to 10× vanilla.
+- For the "Land Cruiser" special project: removes the 5-factory production limit and makes its newly added slots universal.
+- Includes Simplified Chinese, English, and Russian localisation for the added slots.
 
-AI only uses preset templates, and this fact can be verified via the `tag` command in the console.
-
-#### Can this mod be adapted for xx mod?
-
-Since each file involved covers a wide area, adapting for other mods would require significant work with each update. Therefore, we do not plan to adapt for various mods. If you are interested, you can refer to the guidelines in the mod files to adapt it yourself. However, you can try adjusting the load order of this mod to override other mod-related content and see if it works properly.
-
-### Source Code & Feedback
-
-This mod is open source on GitHub. Source code, manual release downloads, and issue tracking are available at [starmoor-hoi4-mods](https://github.com/starmoor/starmoor-hoi4-mods). Stars are always appreciated!
-
-## Русский
-
-### Изменения
-
-- Добавлено 8 новых слотов в конструкторе танков. Эти и нижеперечисленные изменения не затрагивают и не изменяют существующие слоты.
-- Опции для каждого нового слота скопированы из оригинальных слотов.
-- Максимальное количество каждого компонента увеличено в 10 раз.
-
-Для специального проекта "Наземный крейсер":
-  - Удалено ограничение в 5 заводов для "Наземного крейсера"
-  - Новые слоты "Наземного крейсера" являются универсальными слотами
-
-### Измененные файлы:
+## Modified & Added Files
 
 - `common/units/equipment/tank_chassis.txt`
-- `interface/tank_designer_view.gui`
+- `interface/tank_designer_view_override.gui`
+- `localisation/{simp_chinese,english,russian}/my_custom_tank_slots_l_*.yml`
 
-### Вопросы и ответы
+## FAQ
 
-#### Слоты существуют, но заблокированы и не могут быть выбраны
+### Slots appear in the designer, but they are locked
 
-Произошел конфликт модов. Проверьте, какие другие моды изменили `tank_chassis.txt`, и вручную разрешите конфликт, используя руководства в `README.md`.
+This indicates a mod conflict. Check which other mod edits `tank_chassis.txt`, try placing this mod lower in your launcher load order, or merge the files manually using the [Manual Adaptation & Development Guide](#manual-adaptation--development-guide) below.
 
-#### Использует ли ИИ эти слоты или он использует только готовые шаблоны?
+### Does the AI use the extra slots?
 
-ИИ использует только предустановленные шаблоны, и этот факт можно проверить с помощью команды `tag` в консоли.
+No. The AI only builds from preset templates, which you can verify using the `tag` console command.
 
-#### Можно ли адаптировать этот мод для xx мода?
+### Will you make compatibility patches for overhaul mods?
 
-Поскольку каждый задействованный файл охватывает большую область, адаптация для других модов потребует значительной работы при каждом обновлении. Поэтому мы не планируем адаптировать для различных модов. Если вы заинтересованы, вы можете обратиться к руководствам в файлах мода, чтобы адаптировать его самостоятельно. Однако вы можете попробовать изменить порядок загрузки этого мода, чтобы он переопределял содержимое других модов, и проверить, работает ли он правильно.
+HOI4 does not support partial merging for `common/units/equipment/*.txt`, so maintaining separate compatibility patches across every target mod update is not sustainable. You are welcome to merge them yourself using the guide below.
 
-### Исходный код и обратная связь
+## Credits
 
-Мод открыт на GitHub. Исходный код, архивы для ручной установки и сообщения об ошибках доступны в репозитории [starmoor-hoi4-mods](https://github.com/starmoor/starmoor-hoi4-mods). Будем рады вашей звезде на GitHub!
+Inspired by [@W123](https://steamcommunity.com/profiles/76561198981406887/myworkshopfiles/)'s [解锁坦克设计栏](https://steamcommunity.com/sharedfiles/filedetails/?id=3162367304).
+
+## Manual Adaptation & Development Guide
+
+### Core Rules
+
+1. **Same-name override for equipment, `_override` suffix for GUI**:
+   - `common/units/equipment/tank_chassis.txt` must keep the exact vanilla filename for file-level replacement. Do **not** add `_override`, or HOI4 will merge both files and throw duplicate `module_count_limit` errors while reverting the limits.
+   - `interface/tank_designer_view_override.gui` must use the `_override` suffix for window-level GUI replacement.
+2. **Reloading & debugging**:
+   - Launch with `-debug` and inspect `logs/error.log` in your HOI4 user directory to verify zero new errors.
+   - Use the [`updateequipments`](https://hoi4.paradoxwikis.com/Troubleshooting) console command to reload equipment definitions without restarting.
+
+### Manual Merge / Update Workflow
+
+1. Temporarily rename the existing `tank_chassis.txt` in this mod (for example, remove the `.txt` extension so the game ignores it).
+2. Copy the target mod's or updated vanilla `tank_chassis.txt` into `common/units/equipment/`.
+3. Diff the backup against the new file and port over the added `module_slots`, 10× `module_count_limit` entries, and Land Cruiser changes.
+4. Delete the temporary backup, launch with `-debug`, and verify the tank designer in-game.

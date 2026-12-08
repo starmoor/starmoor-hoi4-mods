@@ -8,7 +8,7 @@
 
 | Mod | 目录 | 简介 | 适配版本 | Steam 创意工坊 |
 | --- | --- | --- | --- | --- |
-| **Unlock ship slots** | [`unlock-ship-slots/`](unlock-ship-slots/) | 舰船设计器下层扩展至 14 槽、上层扩展至 17 槽，新增万能槽位，取消船坞建造上限 | `1.20.*` | [Workshop #3574521037](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) |
+| **Unlock ship slots** | [`unlock-ship-slots/`](unlock-ship-slots/) | 舰船设计器下层扩展至 14 槽、上层扩展至 17 槽，新增万能槽位，雷达/装甲等部件数量上限 ×10 | `1.20.*` | [Workshop #3574521037](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) |
 | **Unlock plane slots** | [`unlock-plane-slots/`](unlock-plane-slots/) | 飞机设计器大幅扩展副武器与特殊功能万能槽位，支持战术/战略轰炸武器，部件数量上限 ×10 | `1.20.*` | [Workshop #3575118519](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) |
 | **Unlock tank slots** | [`unlock-tank-slots/`](unlock-tank-slots/) | 坦克设计器新增 8 个槽位、保持单主炮设计，部件数量上限 ×10；取消陆地巡洋舰 5 工厂限制并新增万能槽位 | `1.20.*` | [Workshop #3573741950](https://steamcommunity.com/sharedfiles/filedetails/?id=3573741950) |
 
@@ -41,7 +41,7 @@ A collection of standalone *Hearts of Iron IV* mods. Each subdirectory is an ind
 
 | Mod | Directory | Summary | Game Version | Steam Workshop |
 | --- | --- | --- | --- | --- |
-| **Unlock ship slots** | [`unlock-ship-slots/`](unlock-ship-slots/) | Expands ship designer to 14 bottom and 17 top slots with universal module options; removes dockyard cap | `1.20.*` | [Workshop #3574521037](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) |
+| **Unlock ship slots** | [`unlock-ship-slots/`](unlock-ship-slots/) | Expands ship designer to 14 bottom and 17 top slots with universal module options; 10× module count limits | `1.20.*` | [Workshop #3574521037](https://steamcommunity.com/sharedfiles/filedetails/?id=3574521037) |
 | **Unlock plane slots** | [`unlock-plane-slots/`](unlock-plane-slots/) | Expands plane designer auxiliary weapon and special slots with universal options including tactical/strategic bombs; 10× module count limits | `1.20.*` | [Workshop #3575118519](https://steamcommunity.com/sharedfiles/filedetails/?id=3575118519) |
 | **Unlock tank slots** | [`unlock-tank-slots/`](unlock-tank-slots/) | Adds 8 extra tank designer slots while keeping a single main gun, 10× module count limits; removes Land Cruiser 5-factory limit and adds universal slots | `1.20.*` | [Workshop #3573741950](https://steamcommunity.com/sharedfiles/filedetails/?id=3573741950) |
 
