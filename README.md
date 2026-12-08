@@ -16,15 +16,9 @@
 
 ## 实用工具
 
-| 工具 | 目录 | 简介 | 下载 |
-| --- | --- | --- | --- |
-| **macOS SIP 启动器修复** | [`tools/macos-sip-launcher-fix/`](tools/macos-sip-launcher-fix/) | 解决 Apple Silicon Mac 关闭 SIP 后 Steam 启动 Paradox 启动器卡死无窗口的问题 | [tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz) |
-
-## 实用工具
-
-| 工具 | 目录 | 简介 | 适用平台 |
-| --- | --- | --- | --- |
-| **macOS SIP 启动器修复** | [`tools/macos-sip-launcher-fix/`](tools/macos-sip-launcher-fix/) | 解决关闭 SIP 后 Steam 注入 `steamloader.dylib` 导致 Paradox 启动器卡死无窗口的问题 | macOS (Apple Silicon) |
+| 工具 | 目录 | 简介 | 适用平台 | 下载 |
+| --- | --- | --- | --- | --- |
+| **macOS SIP 启动器修复** | [`tools/macos-sip-launcher-fix/`](tools/macos-sip-launcher-fix/) | 解决关闭 SIP 后 Steam 启动 Paradox 启动器卡死无窗口的问题 | macOS (Apple Silicon) | [tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz) |
 
 ## 安装方式
 
@@ -61,15 +55,9 @@ See each mod's subdirectory `README.md` for full details, localisation coverage,
 
 ## Tools
 
-| Tool | Directory | Summary | Download |
-| --- | --- | --- | --- |
-| **macOS SIP Launcher Fix** | [`tools/macos-sip-launcher-fix/`](tools/macos-sip-launcher-fix/) | Fixes Paradox Launcher hanging without a window when launching from Steam on Apple Silicon macOS with SIP disabled | [tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz) |
-
-## Tools
-
-| Tool | Directory | Summary | Platform |
-| --- | --- | --- | --- |
-| **macOS SIP Launcher Fix** | [`tools/macos-sip-launcher-fix/`](tools/macos-sip-launcher-fix/) | Fixes Paradox Launcher hanging with no window when SIP is disabled on Apple Silicon due to Steam's `steamloader.dylib` injection | macOS (Apple Silicon) |
+| Tool | Directory | Summary | Platform | Download |
+| --- | --- | --- | --- | --- |
+| **macOS SIP Launcher Fix** | [`tools/macos-sip-launcher-fix/`](tools/macos-sip-launcher-fix/) | Fixes Paradox Launcher hanging without a window when launching from Steam with SIP disabled | macOS (Apple Silicon) | [tar.gz](https://github.com/starmoor/starmoor-hoi4-mods/releases/download/macos-sip-launcher-fix-v1.0.0/steam-clean-env-macos-universal.tar.gz) |
 
 ## Installation
 
